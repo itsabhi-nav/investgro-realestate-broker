@@ -1,0 +1,20 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { Explorer } from "@/components/property/explorer";
+import { ListingsSkeleton } from "@/components/site/skeletons";
+import { PageHero } from "@/components/site/page-hero";
+import { RecentlyViewed } from "@/components/site/recent";
+
+export const metadata: Metadata = { title: "Properties", description: "Search residences by city, developer and property type." };
+
+export default function PropertiesPage() {
+  return (
+    <>
+      <PageHero title="Find your next home" text="Filter by city, developer and type. Save the ones you like." photo="kokapet" crumb="Properties" />
+      <Suspense fallback={<ListingsSkeleton />}>
+        <Explorer />
+      </Suspense>
+      <RecentlyViewed />
+    </>
+  );
+}

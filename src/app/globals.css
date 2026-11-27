@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: #f7f4ee;
+  --color-sand: #efe9de;
+  --color-ink: #0c1815;
+  --color-ink-2: #34433d;
+  --color-muted: #66726c;
+  --color-line: #e0d9ca;
+  --color-forest: #0f2c25;
+  --color-forest-2: #173f35;
+  --color-bronze: #a47c3b;
+  --color-bronze-2: #d2ae6b;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-cond: var(--font-condensed), "Arial Narrow", Impact, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-accordion-down: accordion-down 0.3s var(--ease-out-expo);
+  --animate-accordion-up: accordion-up 0.25s var(--ease-out-expo);
+  --animate-progress: progress 6.5s linear forwards;
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
+  --animate-pagein: pagein 0.35s ease-out backwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes accordion-down { from { height: 0; opacity: 0 } to { height: var(--radix-accordion-content-height); opacity: 1 } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); opacity: 1 } to { height: 0; opacity: 0 } }
+@keyframes progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root { color-scheme: light; }
+html { scroll-padding-top: 120px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+::selection { background: var(--color-forest); color: var(--color-ivory); }
+:focus-visible { outline: 2px solid #1d6fd1; outline-offset: 3px; }
+@layer base { h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; } }
+.font-display { font-weight: 600; letter-spacing: -0.02em; }
+html { font-size: 15px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+
+/* radix slider */
+.slider-track { position: relative; flex-grow: 1; height: 3px; background: color-mix(in oklab, currentColor 28%, transparent); }
+.slider-range { position: absolute; height: 100%; background: var(--color-bronze-2); }
+.slider-thumb { display: block; width: 22px; height: 22px; background: #fff; border-radius: 9999px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.35); transition: transform 0.2s var(--ease-out-expo); }
+.slider-thumb:hover { transform: scale(1.15); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+
+/* dialog + bottom-sheet motion (CSS so it never fights layout transforms) */
+@keyframes overlay-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes overlay-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes sheet-in { from { transform: translateY(100%) } to { transform: translateY(0) } }
+@keyframes sheet-out { from { transform: translateY(0) } to { transform: translateY(100%) } }
+@keyframes pop-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 16px)) scale(0.98) } to { opacity: 1; transform: translate(-50%, -50%) scale(1) } }
+@keyframes pop-out { from { opacity: 1; transform: translate(-50%, -50%) scale(1) } to { opacity: 0; transform: translate(-50%, calc(-50% + 16px)) scale(0.98) } }
+.pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+
+/* design tokens as utilities */
+.gold-rule { display: block; width: 44px; height: 3px; background: var(--color-bronze-2); }
+.dots-bg { background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px); background-size: 22px 22px; }
+.dots-bg-dark { background-image: radial-gradient(rgb(15 44 37 / 0.08) 1px, transparent 1px); background-size: 22px 22px; }
+.card-shadow { box-shadow: 0 1px 2px rgb(15 44 37 / 0.05), 0 12px 32px -16px rgb(15 44 37 / 0.18); }
+.card-shadow-lg { box-shadow: 0 2px 4px rgb(15 44 37 / 0.06), 0 28px 60px -24px rgb(15 44 37 / 0.35); }
+
+/* Runs from first paint, so nothing waits on JavaScript to become visible. */
+@keyframes rise { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: none } }
+/* Opacity only, and no fill after the end: a transform here would trap every position: fixed bar inside the page. */
+@keyframes pagein { from { opacity: 0.4 } to { opacity: 1 } }
+@keyframes shimmer { to { transform: translateX(100%) } }
+.reveal { transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); }
+.reveal[data-reveal="hidden"] { opacity: 0; transform: translateY(28px); }
+.reveal[data-reveal="shown"] { opacity: 1; transform: none; }
+.skel { position: relative; overflow: hidden; background: var(--color-sand); }
+.skel::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent); animation: shimmer 1.4s infinite; }
+@media (prefers-reduced-motion: reduce) { .reveal[data-reveal="hidden"] { opacity: 1; transform: none; } .skel::after { animation: none; } }
