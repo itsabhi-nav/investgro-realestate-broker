@@ -12,7 +12,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   const rows = [[Phone, "Phone", SITE.phone, `tel:${tel}`], [Mail, "Email", SITE.email, `mailto:${SITE.email}`], [MessageCircle, "WhatsApp", "Message us", `https://wa.me/${SITE.whatsapp}`], [MapPin, "Office", SITE.address, ""], [Clock, "Hours", SITE.hours, ""]] as const;
   return (
     <>
-      <PageHero title="Talk to an advisor" text="Send an enquiry, or pick a time to visit or call." photo="worli" crumb="Contact" />
+      <PageHero title="Talk to an advisor" text="Send an enquiry, or pick a time to visit or call." photo="the-arista-luxe-1" crumb="Contact" />
       <section className="mx-auto grid max-w-[1440px] items-start gap-8 px-5 py-10 md:px-8 md:py-16 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:px-12">
         <ul className="grid gap-3">
           {rows.map(([Icon, k, v, h]) => (

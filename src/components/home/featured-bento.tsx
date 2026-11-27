@@ -33,7 +33,7 @@ export function FeaturedBento() {
   return (
     <div className="grid gap-4 md:grid-cols-[1.35fr_1fr] md:gap-5">
       <Tile l={f[0]} big priority />
-      <div className="grid gap-4 md:gap-5">{f.slice(1, 3).map((l) => <Tile key={l.slug} l={l} />)}</div>
+      <div className="grid gap-4 sm:grid-cols-2 md:gap-5">{f.slice(1).map((l) => <Tile key={l.slug} l={l} />)}</div>
     </div>
   );
 }

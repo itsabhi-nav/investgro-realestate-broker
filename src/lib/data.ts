@@ -1,6 +1,5 @@
-// REAL: projects, developers, cities and photographs (Wikimedia Commons, credited in the footer).
-// PLACEHOLDER: SITE contact details, descriptions and amenity lists. Verify before launch.
-// Prices are deliberately not shown ("Price on request"). Add `price` (lakh rupees) to a listing and it appears everywhere.
+// Demo catalogue sourced from the locally provided Nestory image inventory and Nestory project detail facts.
+// Verify pricing, possession and approvals before a real client publication.
 
 export const SITE = {
   name: "Investgro",
@@ -12,72 +11,2311 @@ export const SITE = {
 };
 
 export type PhotoKey = keyof typeof PH;
-type Photo = { w: number; h: number; alt: string; by: string; lic: string; page: string };
+type Photo = { w: number; h: number; alt: string; by: string; lic: string; page: string; src: string };
 export const PH = {
-  worli: { w: 1920, h: 1236, alt: "Bandra-Worli Sea Link and the Mumbai skyline at sunset", by: "Woodysworldtv", lic: "CC BY 2.0", page: "Worli_skyline_with_BSWL.jpg" },
-  gurgaon: { w: 1920, h: 1200, alt: "Gurugram skyline and expressway interchange at night", by: "Unknown23322", lic: "CC BY-SA 4.0", page: "Gurgaon-night-skyline.jpg" },
-  kokapet: { w: 1920, h: 863, alt: "Kokapet and Hyderabad’s towers at dusk", by: "Mohammad Anees Qamar", lic: "CC BY 4.0", page: "Moonlit_View_of_Kokapet%27s_Skyline_and_Roads.jpg" },
-  "powai-night": { w: 1920, h: 944, alt: "Hiranandani Gardens, Powai, lit across the lake at night", by: "AKS.9955", lic: "CC BY-SA 4.0", page: "Hiranandani_Gardens,_Powai_skyline.JPG" },
-  "powai-day": { w: 1920, h: 1353, alt: "Hiranandani Gardens towers at Powai", by: "Sneha G Gupta", lic: "CC BY-SA 4.0", page: "Hiranandani_gardens_at_Powai_Mumbai.jpg" },
-  "lodha-park": { w: 1920, h: 2560, alt: "The Lodha Park towers, Mumbai", by: "Creater903a", lic: "CC0", page: "The_Lodha_Park_cluster.jpg" },
-  "world-towers": { w: 1920, h: 2560, alt: "The World Towers, Lower Parel, Mumbai", by: "Creater903a", lic: "CC0", page: "The_World_towers.jpg" },
-  "mumbai-aerial": { w: 1920, h: 2559, alt: "Aerial view of the Mumbai Central skyline", by: "Sawarijoshi", lic: "CC BY 4.0", page: "Aerial_view_of_Mumbai_Central_skyline.jpg" },
-  "sobha-iris": { w: 1600, h: 1043, alt: "Sobha Iris apartments, Outer Ring Road, Bengaluru", by: "Amol.Gaitonde", lic: "CC BY-SA 3.0", page: "Sobha_Iris_Apartments_Outer_Ring_Road_Bangalore_11-22-2008_2-49-46_PM.JPG" },
-  "falcon-1": { w: 1920, h: 2880, alt: "Prestige Falcon City, Bengaluru", by: "Manoharhd", lic: "CC BY-SA 4.0", page: "Prestige_Falcon_City_Bangalore.jpg" },
-  "falcon-2": { w: 1920, h: 2880, alt: "Prestige Falcon City tower 2, Bengaluru", by: "Manoharhd", lic: "CC BY-SA 4.0", page: "Prestige_Falcon_City_T2_Bengaluru.jpg" },
-  lakeside: { w: 1920, h: 2881, alt: "Prestige Lakeside Habitat tower, Bengaluru", by: "Manoharhd", lic: "CC BY-SA 4.0", page: "Prestige_Lakeside_Habitat_tower_12.jpg" },
-  exotica: { w: 1920, h: 2881, alt: "Brigade Exotica, Bengaluru", by: "Manoharhd", lic: "CC BY-SA 4.0", page: "Brigade_Exotica,_Bangalore.jpg" },
-  "pashmina-1": { w: 1465, h: 2198, alt: "Pashmina Waterfront, Bengaluru", by: "Manoharhd", lic: "CC BY-SA 4.0", page: "Pashmina_Waterfront_Bangalore.jpg" },
-  "pashmina-2": { w: 1831, h: 2746, alt: "Pashmina Waterfront towers, Bengaluru", by: "Manoharhd", lic: "CC BY-SA 4.0", page: "Pashmina_Waterfront_Bengaluru.jpg" },
-  "marina-1": { w: 1920, h: 2560, alt: "Cybercity Marina Skies tower 1, Hyderabad", by: "Sawarijoshi", lic: "CC BY 4.0", page: "Cybercity_Marina_Skies_Tower_1_Hyderabad.jpg" },
-  "marina-2": { w: 1920, h: 2486, alt: "Cybercity Marina Skies tower 2, Hyderabad", by: "Sawarijoshi", lic: "CC BY 4.0", page: "Cybercity_Marina_Skies_Tower_2_Hyderabad.jpg" },
-  "marina-night": { w: 1920, h: 1280, alt: "Marina Skies, Hyderabad, lit at night", by: "iMahesh", lic: "CC BY-SA 4.0", page: "Diwali_celebrations_near_Marina_Skies,_Hyderabad.jpg" },
-  "amanora-high": { w: 1920, h: 2560, alt: "High-rises at Amanora Park Town, Pune", by: "Albert_Deccan", lic: "CC BY-SA 3.0", page: "High_rises_at_Amanora_Town_.jpg" },
-  "amanora-gold": { w: 1920, h: 2560, alt: "Amanora Gold Tower, Pune", by: "Albert_Deccan", lic: "CC BY-SA 3.0", page: "Amanora_Gold_Tower.jpg" },
-  "amanora-center": { w: 1920, h: 1440, alt: "Town Centre dome at Amanora Park Town, Pune", by: "Abhinavgarule", lic: "CC BY-SA 4.0", page: "Amanora_Town_Park_Ciry_Center.jpg" },
-  chennai: { w: 1920, h: 1117, alt: "Chennai skyline", by: "Vineeshkoomully", lic: "CC BY-SA 3.0", page: "Chennai_skyline.JPG" },
-  "living-room": { w: 1920, h: 1281, alt: "A modern apartment living room with a balcony view", by: "Shixart1985", lic: "CC BY 2.0", page: "Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg" },
+  "the-arista-luxe-1": {
+    "src": "/images/the-arista-luxe-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "The Arista Luxe residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "the-arista-luxe"
+  },
+  "the-arista-luxe-2": {
+    "src": "/images/the-arista-luxe-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "The Arista Luxe residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "the-arista-luxe"
+  },
+  "the-arista-luxe-3": {
+    "src": "/images/the-arista-luxe-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "The Arista Luxe residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "the-arista-luxe"
+  },
+  "the-arista-luxe-4": {
+    "src": "/images/the-arista-luxe-4.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "The Arista Luxe residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "the-arista-luxe"
+  },
+  "paras-tierea-1": {
+    "src": "/images/paras-tierea-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Paras Tierea residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "paras-tierea"
+  },
+  "paras-tierea-2": {
+    "src": "/images/paras-tierea-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Paras Tierea residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "paras-tierea"
+  },
+  "paras-tierea-3": {
+    "src": "/images/paras-tierea-3.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Paras Tierea residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "paras-tierea"
+  },
+  "paras-tierea-4": {
+    "src": "/images/paras-tierea-4.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Paras Tierea residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "paras-tierea"
+  },
+  "ace-starlit-1": {
+    "src": "/images/ace-starlit-1.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Starlit residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-starlit"
+  },
+  "ace-starlit-2": {
+    "src": "/images/ace-starlit-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Starlit residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-starlit"
+  },
+  "ace-starlit-3": {
+    "src": "/images/ace-starlit-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Starlit residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-starlit"
+  },
+  "ace-starlit-4": {
+    "src": "/images/ace-starlit-4.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Starlit residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-starlit"
+  },
+  "gaur-sports-wood-1": {
+    "src": "/images/gaur-sports-wood-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Gaur Sportswood residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "gaur-sports-wood"
+  },
+  "gaur-sports-wood-2": {
+    "src": "/images/gaur-sports-wood-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Gaur Sportswood residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "gaur-sports-wood"
+  },
+  "gaur-sports-wood-3": {
+    "src": "/images/gaur-sports-wood-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Gaur Sportswood residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "gaur-sports-wood"
+  },
+  "gaur-sports-wood-4": {
+    "src": "/images/gaur-sports-wood-4.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Gaur Sportswood residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "gaur-sports-wood"
+  },
+  "ajnara-ambrosia-1": {
+    "src": "/images/ajnara-ambrosia-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ajnara Ambrosia residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ajnara-ambrosia"
+  },
+  "ajnara-ambrosia-2": {
+    "src": "/images/ajnara-ambrosia-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ajnara Ambrosia residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ajnara-ambrosia"
+  },
+  "ajnara-ambrosia-3": {
+    "src": "/images/ajnara-ambrosia-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ajnara Ambrosia residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ajnara-ambrosia"
+  },
+  "ajnara-ambrosia-4": {
+    "src": "/images/ajnara-ambrosia-4.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ajnara Ambrosia residential project in Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ajnara-ambrosia"
+  },
+  "nimbus-express-park-view-2-1": {
+    "src": "/images/nimbus-express-park-view-2-1.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Express Park View 2 residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "nimbus-express-park-view-2"
+  },
+  "nimbus-express-park-view-2-2": {
+    "src": "/images/nimbus-express-park-view-2-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Express Park View 2 residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "nimbus-express-park-view-2"
+  },
+  "nimbus-express-park-view-2-3": {
+    "src": "/images/nimbus-express-park-view-2-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Express Park View 2 residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "nimbus-express-park-view-2"
+  },
+  "nimbus-express-park-view-2-4": {
+    "src": "/images/nimbus-express-park-view-2-4.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Express Park View 2 residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "nimbus-express-park-view-2"
+  },
+  "ajnara-le-garden-1": {
+    "src": "/images/ajnara-le-garden-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ajnara Le Garden residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ajnara-le-garden"
+  },
+  "ajnara-le-garden-2": {
+    "src": "/images/ajnara-le-garden-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ajnara Le Garden residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ajnara-le-garden"
+  },
+  "ajnara-le-garden-3": {
+    "src": "/images/ajnara-le-garden-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ajnara Le Garden residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ajnara-le-garden"
+  },
+  "ajnara-le-garden-4": {
+    "src": "/images/ajnara-le-garden-4.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ajnara Le Garden residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ajnara-le-garden"
+  },
+  "arihant-ambar-1": {
+    "src": "/images/arihant-ambar-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Arihant Ambar residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "arihant-ambar"
+  },
+  "arihant-ambar-2": {
+    "src": "/images/arihant-ambar-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Arihant Ambar residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "arihant-ambar"
+  },
+  "arihant-ambar-3": {
+    "src": "/images/arihant-ambar-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Arihant Ambar residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "arihant-ambar"
+  },
+  "arihant-ambar-4": {
+    "src": "/images/arihant-ambar-4.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Arihant Ambar residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "arihant-ambar"
+  },
+  "panchsheel-greens-1": {
+    "src": "/images/panchsheel-greens-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Panchsheel Greens residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "panchsheel-greens"
+  },
+  "panchsheel-greens-2": {
+    "src": "/images/panchsheel-greens-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Panchsheel Greens residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "panchsheel-greens"
+  },
+  "panchsheel-greens-3": {
+    "src": "/images/panchsheel-greens-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Panchsheel Greens residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "panchsheel-greens"
+  },
+  "panchsheel-greens-4": {
+    "src": "/images/panchsheel-greens-4.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Panchsheel Greens residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "panchsheel-greens"
+  },
+  "gaur-aspire-centurian-park-1": {
+    "src": "/images/gaur-aspire-centurian-park-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Gaur Aspire Centurian Park residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "gaur-aspire-centurian-park"
+  },
+  "gaur-aspire-centurian-park-2": {
+    "src": "/images/gaur-aspire-centurian-park-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Gaur Aspire Centurian Park residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "gaur-aspire-centurian-park"
+  },
+  "gaur-aspire-centurian-park-3": {
+    "src": "/images/gaur-aspire-centurian-park-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Gaur Aspire Centurian Park residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "gaur-aspire-centurian-park"
+  },
+  "gaur-aspire-centurian-park-4": {
+    "src": "/images/gaur-aspire-centurian-park-4.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Gaur Aspire Centurian Park residential project in Greater Noida West",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "gaur-aspire-centurian-park"
+  },
+  "eldeco-7-peaks-residences-1": {
+    "src": "/images/eldeco-7-peaks-residences-1.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Eldeco 7 Peaks Residences residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "eldeco-7-peaks-residences"
+  },
+  "eldeco-7-peaks-residences-2": {
+    "src": "/images/eldeco-7-peaks-residences-2.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Eldeco 7 Peaks Residences residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "eldeco-7-peaks-residences"
+  },
+  "eldeco-7-peaks-residences-3": {
+    "src": "/images/eldeco-7-peaks-residences-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Eldeco 7 Peaks Residences residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "eldeco-7-peaks-residences"
+  },
+  "eldeco-7-peaks-residences-4": {
+    "src": "/images/eldeco-7-peaks-residences-4.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Eldeco 7 Peaks Residences residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "eldeco-7-peaks-residences"
+  },
+  "renox-thrive-1": {
+    "src": "/images/renox-thrive-1.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Renox Thrive residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "renox-thrive"
+  },
+  "renox-thrive-2": {
+    "src": "/images/renox-thrive-2.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Renox Thrive residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "renox-thrive"
+  },
+  "renox-thrive-3": {
+    "src": "/images/renox-thrive-3.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Renox Thrive residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "renox-thrive"
+  },
+  "renox-thrive-4": {
+    "src": "/images/renox-thrive-4.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Renox Thrive residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "renox-thrive"
+  },
+  "irish-platinum-1": {
+    "src": "/images/irish-platinum-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Irish Platinum residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "irish-platinum"
+  },
+  "irish-platinum-2": {
+    "src": "/images/irish-platinum-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Irish Platinum residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "irish-platinum"
+  },
+  "irish-platinum-3": {
+    "src": "/images/irish-platinum-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Irish Platinum residential project in Greater Noida",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "irish-platinum"
+  },
+  "apex-quebec-1": {
+    "src": "/images/apex-quebec-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Apex Quebec residential project in Ghaziabad",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "apex-quebec"
+  },
+  "apex-quebec-2": {
+    "src": "/images/apex-quebec-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Apex Quebec residential project in Ghaziabad",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "apex-quebec"
+  },
+  "apex-quebec-3": {
+    "src": "/images/apex-quebec-3.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Apex Quebec residential project in Ghaziabad",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "apex-quebec"
+  },
+  "ramprastha-attalika-1": {
+    "src": "/images/ramprastha-attalika-1.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ramprastha Attalika residential project in Ghaziabad",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ramprastha-attalika"
+  },
+  "ramprastha-attalika-2": {
+    "src": "/images/ramprastha-attalika-2.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ramprastha Attalika residential project in Ghaziabad",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ramprastha-attalika"
+  },
+  "ramprastha-attalika-3": {
+    "src": "/images/ramprastha-attalika-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ramprastha Attalika residential project in Ghaziabad",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ramprastha-attalika"
+  },
+  "ats-advantage-1": {
+    "src": "/images/ats-advantage-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "ATS Advantage residential project in Ghaziabad",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ats-advantage"
+  },
+  "ats-advantage-2": {
+    "src": "/images/ats-advantage-2.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "ATS Advantage residential project in Ghaziabad",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ats-advantage"
+  },
+  "ace-verde-1": {
+    "src": "/images/ace-verde-1.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Verde residential project in Yamuna Expressway",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-verde"
+  },
+  "ace-verde-2": {
+    "src": "/images/ace-verde-2.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Verde residential project in Yamuna Expressway",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-verde"
+  },
+  "ace-verde-3": {
+    "src": "/images/ace-verde-3.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Verde residential project in Yamuna Expressway",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-verde"
+  },
+  "ace-verde-4": {
+    "src": "/images/ace-verde-4.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Verde residential project in Yamuna Expressway",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-verde"
+  },
+  "ace-terra-1": {
+    "src": "/images/ace-terra-1.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Terra residential project in Yamuna Expressway",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-terra"
+  },
+  "ace-terra-2": {
+    "src": "/images/ace-terra-2.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Terra residential project in Yamuna Expressway",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-terra"
+  },
+  "ace-terra-3": {
+    "src": "/images/ace-terra-3.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Terra residential project in Yamuna Expressway",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-terra"
+  },
+  "ace-terra-4": {
+    "src": "/images/ace-terra-4.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Ace Terra residential project in Yamuna Expressway",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "ace-terra"
+  },
+  "horizon-belmond-1": {
+    "src": "/images/horizon-belmond-1.png",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Horizon Belmond residential project in Mohali",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "horizon-belmond"
+  },
+  "horizon-belmond-2": {
+    "src": "/images/horizon-belmond-2.png",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Horizon Belmond residential project in Mohali",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "horizon-belmond"
+  },
+  "horizon-belmond-3": {
+    "src": "/images/horizon-belmond-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "Horizon Belmond residential project in Mohali",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "horizon-belmond"
+  },
+  "the-medallion-aurum-1": {
+    "src": "/images/the-medallion-aurum-1.png",
+    "w": 1600,
+    "h": 1000,
+    "alt": "The Medallion Aurum residential project in Mohali",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "the-medallion-aurum"
+  },
+  "the-medallion-aurum-2": {
+    "src": "/images/the-medallion-aurum-2.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "The Medallion Aurum residential project in Mohali",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "the-medallion-aurum"
+  },
+  "the-medallion-aurum-3": {
+    "src": "/images/the-medallion-aurum-3.jpg",
+    "w": 1600,
+    "h": 1000,
+    "alt": "The Medallion Aurum residential project in Mohali",
+    "by": "Investgro demo catalogue",
+    "lic": "Licensed/source-provided project image",
+    "page": "the-medallion-aurum"
+  }
 } satisfies Record<string, Photo>;
 import blurs from "./blur.json";
-export const pic = (k: PhotoKey) => ({ ...PH[k], src: `/images/${k}.jpg`, blur: (blurs as Record<string, string>)[k] });
+export const pic = (k: PhotoKey) => ({ ...PH[k], src: PH[k].src, blur: (blurs as Record<string, string>)[k] });
 
 export const CITIES = [
-  { name: "Mumbai", photo: "worli", note: "Island city, Powai and the suburbs" },
-  { name: "Bengaluru", photo: "falcon-1", note: "Outer Ring Road, Whitefield, South" },
-  { name: "Hyderabad", photo: "kokapet", note: "Hi-Tec City and the western corridor" },
-  { name: "Pune", photo: "amanora-center", note: "Hadapsar, Kharadi and Hinjewadi" },
-  { name: "Gurugram", photo: "gurgaon", note: "Golf Course Road and the Expressway" },
-  { name: "Chennai", photo: "chennai", note: "OMR and the IT corridor" },
+  {
+    "name": "Noida",
+    "photo": "the-arista-luxe-1",
+    "note": "Established and premium sectors across the central and eastern corridor"
+  },
+  {
+    "name": "Greater Noida West",
+    "photo": "nimbus-express-park-view-2-1",
+    "note": "New residential communities across Techzone and Sector 1–16"
+  },
+  {
+    "name": "Greater Noida",
+    "photo": "eldeco-7-peaks-residences-1",
+    "note": "Township, Knowledge Park and expressway developments"
+  },
+  {
+    "name": "Ghaziabad",
+    "photo": "apex-quebec-1",
+    "note": "NH 24, Crossing Republik and eastern NCR communities"
+  },
+  {
+    "name": "Yamuna Expressway",
+    "photo": "ace-verde-1",
+    "note": "Expressway communities near the international airport corridor"
+  },
+  {
+    "name": "Mohali",
+    "photo": "horizon-belmond-1",
+    "note": "Premium sector-led residences in Greater Chandigarh"
+  }
 ] as const satisfies readonly { name: string; photo: PhotoKey; note: string }[];
 
-export const BUILDERS = ["DLF", "Godrej Properties", "Lodha", "Prestige Group", "Sobha", "Brigade Group", "Mahindra Lifespaces", "Tata Realty", "Oberoi Realty", "Puravankara", "M3M", "Embassy Group", "Hiranandani", "Shapoorji Pallonji", "Sunteck", "Kolte-Patil", "Birla Estates", "Piramal Realty", "Runwal", "Ireo", "Pashmina Group", "Cybercity Builders", "City Corporation"];
-export const TYPES = ["Apartment", "Township"] as const;
+export const BUILDERS = [
+  "ATS Infrastructure Ltd.",
+  "Ace Group",
+  "Ajnara Group",
+  "Apex Group",
+  "Arihant Group",
+  "Eldeco Group",
+  "Gaurs Group",
+  "Horizon Group Mohali",
+  "Irish Developers",
+  "Nimbus Projects",
+  "OPC Group",
+  "Panchsheel Group Builders",
+  "Ramprastha Group",
+  "Renox Group",
+  "Supertech",
+  "The Medallion"
+];
+export const TYPES = ["Apartment"] as const;
 
 export type Listing = {
   slug: string; name: string; builder: string; city: string; locality: string;
   type: (typeof TYPES)[number]; featured: boolean; photos: PhotoKey[]; blurb: string;
   price?: number; amenities: string[];
-  /** Optional project facts. Leave unset until verified; the page shows "On request" and hides empty sections. */
   priceMax?: number; bhk?: string; possession?: string; rera?: string; status?: string;
   units?: number; towers?: number; floors?: number; acres?: number;
   floorPlans?: { bhk: string; sqft: number; price?: number }[];
   nearby?: { kind: string; name: string; km: number }[];
   developerAbout?: string;
 };
-const AM = ["Clubhouse", "Swimming pool", "Fitness centre", "Landscaped gardens", "Children’s play area", "Jogging track", "Indoor games", "Multi-level parking", "24 hour security", "Power backup"];
 
-export const LISTINGS: Listing[] = ([
-  { slug: "lodha-park-mumbai", name: "Lodha Park", builder: "Lodha", city: "Mumbai", locality: "Lower Parel", type: "Apartment", featured: true, photos: ["lodha-park", "world-towers", "worli", "mumbai-aerial"], blurb: "A cluster of residential towers in the heart of Lower Parel, within reach of the island city’s business districts and the sea." },
-  { slug: "world-towers-mumbai", name: "The World Towers", builder: "Lodha", city: "Mumbai", locality: "Lower Parel", type: "Apartment", featured: true, photos: ["world-towers", "lodha-park", "mumbai-aerial", "worli"], blurb: "Super-tall residential towers that define the Lower Parel skyline, with city and sea views from the upper floors." },
-  { slug: "hiranandani-gardens-powai", name: "Hiranandani Gardens", builder: "Hiranandani", city: "Mumbai", locality: "Powai", type: "Township", featured: true, photos: ["powai-night", "powai-day", "worli", "mumbai-aerial"], blurb: "A planned township on the Powai lakefront, built around its own streets, retail and open space." },
-  { slug: "prestige-falcon-city-bengaluru", name: "Prestige Falcon City", builder: "Prestige Group", city: "Bengaluru", locality: "Kanakapura Road", type: "Apartment", featured: true, photos: ["falcon-1", "falcon-2"], blurb: "A large gated community of high-rise towers on the southern edge of Bengaluru." },
-  { slug: "marina-skies-hyderabad", name: "Cybercity Marina Skies", builder: "Cybercity Builders", city: "Hyderabad", locality: "Hi-Tec City", type: "Apartment", featured: false, photos: ["marina-1", "marina-2", "marina-night", "kokapet"], blurb: "High-rise residences beside Hi-Tec City, close to the offices and campuses of the western corridor." },
-  { slug: "amanora-park-town-pune", name: "Amanora Park Town", builder: "City Corporation", city: "Pune", locality: "Hadapsar", type: "Township", featured: false, photos: ["amanora-high", "amanora-gold", "amanora-center"], blurb: "A self-contained township in Hadapsar with towers, a town centre and landscaped open ground." },
-  { slug: "brigade-exotica-bengaluru", name: "Brigade Exotica", builder: "Brigade Group", city: "Bengaluru", locality: "East Bengaluru", type: "Apartment", featured: false, photos: ["exotica"], blurb: "A landmark tower community on the eastern side of Bengaluru." },
-  { slug: "pashmina-waterfront-bengaluru", name: "Pashmina Waterfront", builder: "Pashmina Group", city: "Bengaluru", locality: "East Bengaluru", type: "Apartment", featured: false, photos: ["pashmina-2", "pashmina-1"], blurb: "A cluster of high-rise towers on Bengaluru’s eastern fringe." },
-  { slug: "prestige-lakeside-habitat-bengaluru", name: "Prestige Lakeside Habitat", builder: "Prestige Group", city: "Bengaluru", locality: "Varthur Road", type: "Apartment", featured: false, photos: ["lakeside"], blurb: "A lakeside residential development of high-rise towers off Varthur Road." },
-  { slug: "sobha-iris-bengaluru", name: "Sobha Iris", builder: "Sobha", city: "Bengaluru", locality: "Outer Ring Road", type: "Apartment", featured: false, photos: ["sobha-iris"], blurb: "Apartments on the Outer Ring Road, close to the city’s major tech parks." },
-] as Omit<Listing, "amenities">[]).map((l) => ({ ...l, amenities: AM }));
+export const LISTINGS: Listing[] = [
+  {
+    "slug": "the-arista-luxe",
+    "name": "The Arista Luxe",
+    "builder": "OPC Group",
+    "city": "Noida",
+    "locality": "Sector 1",
+    "type": "Apartment",
+    "featured": true,
+    "photos": [
+      "the-arista-luxe-1",
+      "the-arista-luxe-2",
+      "the-arista-luxe-3",
+      "the-arista-luxe-4"
+    ],
+    "blurb": "The Arista Luxe is a ready to move residential apartment project in Sector 1, Noida, with 3 bhk, 4 bhk, 5 bhk configurations.",
+    "price": 161.0,
+    "priceMax": 349.0,
+    "bhk": "3 BHK, 4 BHK, 5 BHK",
+    "possession": "2021",
+    "rera": "UPRERAPRJ11625",
+    "status": "Ready To Move",
+    "units": 342,
+    "towers": 10,
+    "floors": 31,
+    "acres": 10.0,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Mini Theatre",
+      "Kid's Play Area",
+      "Landscape Garden",
+      "Gazebo",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Squash Court",
+      "Yoga Area",
+      "Library",
+      "Pet Park",
+      "Sun Deck",
+      "Indoor Games",
+      "Billiards",
+      "Foosball",
+      "Table Tennis",
+      "Jacuzzi",
+      "Spa"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "Shiv Nadar School",
+        "km": 1.2
+      },
+      {
+        "kind": "METRO",
+        "name": "Sector 143 Metro Station",
+        "km": 4.3
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Max Super Specialty Hospital",
+        "km": 7.5
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Maharishi University",
+        "km": 8.4
+      },
+      {
+        "kind": "MALL",
+        "name": "Mall Of Noida",
+        "km": 10.1
+      },
+      {
+        "kind": "GOLF COURSE",
+        "name": "Golf Course Noida",
+        "km": 15.3
+      }
+    ],
+    "developerAbout": "Nimbus Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "paras-tierea",
+    "name": "Paras Tierea",
+    "builder": "Supertech",
+    "city": "Noida",
+    "locality": "Sector 137",
+    "type": "Apartment",
+    "featured": true,
+    "photos": [
+      "paras-tierea-1",
+      "paras-tierea-2",
+      "paras-tierea-3",
+      "paras-tierea-4"
+    ],
+    "blurb": "Paras Tierea is a ready to move residential apartment project in Sector 137, Noida, with 1 bhk, 2 bhk, 3 bhk configurations.",
+    "price": 45.0,
+    "priceMax": 163.0,
+    "bhk": "1 BHK, 2 BHK, 3 BHK",
+    "possession": "2023",
+    "rera": "UPRERAPRJ14831",
+    "status": "Ready To Move",
+    "units": 4087,
+    "towers": 28,
+    "floors": 27,
+    "acres": 30.0,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Park",
+      "Banquet Hall",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Squash Court",
+      "Basketball Court",
+      "Yoga Area",
+      "Lawn Tennis Court",
+      "Library",
+      "Sun Deck",
+      "Indoor Games",
+      "Pool Table",
+      "Fountain",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "HOSPITAL",
+        "name": "Felix Hospital",
+        "km": 0.3
+      },
+      {
+        "kind": "SCHOOL",
+        "name": "SKS World School",
+        "km": 1
+      },
+      {
+        "kind": "METRO",
+        "name": "Sector 137 Metro Station",
+        "km": 1.3
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Panchsheel Balak International College",
+        "km": 3.1
+      },
+      {
+        "kind": "STADIUM",
+        "name": "Shaheed Bhagat Singh Stadium",
+        "km": 3.7
+      },
+      {
+        "kind": "MALL",
+        "name": "Gulshan One29 Mall",
+        "km": 5
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Sandal Suites",
+        "km": 5.2
+      }
+    ],
+    "developerAbout": "Paras Buildtech is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "ace-starlit",
+    "name": "Ace Starlit",
+    "builder": "Ace Group",
+    "city": "Noida",
+    "locality": "Sector 152",
+    "type": "Apartment",
+    "featured": true,
+    "photos": [
+      "ace-starlit-1",
+      "ace-starlit-2",
+      "ace-starlit-3",
+      "ace-starlit-4"
+    ],
+    "blurb": "Ace Starlit is a ready to move residential apartment project in Sector 152, Noida, with 2 bhk, 3 bhk configurations.",
+    "price": 190.0,
+    "priceMax": 250.0,
+    "bhk": "2 BHK, 3 BHK",
+    "possession": "2025",
+    "rera": "UPRERAPRJ677294",
+    "status": "Ready To Move",
+    "units": 492,
+    "towers": 5,
+    "floors": 26,
+    "acres": 6.79,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Park",
+      "Gazebo",
+      "Banquet Hall",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Basketball Court",
+      "Skating Rink",
+      "Yoga Area",
+      "Cricket Pitch",
+      "Lawn Tennis Court",
+      "Library",
+      "Sun Deck",
+      "Indoor Games",
+      "Jacuzzi",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "METRO",
+        "name": "Sector 148 Metro Station",
+        "km": 1.3
+      },
+      {
+        "kind": "SCHOOL",
+        "name": "Greater Valley School",
+        "km": 3.6
+      },
+      {
+        "kind": "GOLF COURSE",
+        "name": "Golf Course",
+        "km": 4.3
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Yatharth Super Specialty Hospital",
+        "km": 4.8
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Amity University Greater Noida",
+        "km": 5.2
+      },
+      {
+        "kind": "MALL",
+        "name": "The Grand Venice Mall",
+        "km": 7.2
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Radisson Blu Hotel",
+        "km": 7.9
+      }
+    ],
+    "developerAbout": "Ace Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "gaur-sports-wood",
+    "name": "Gaur Sportswood",
+    "builder": "Gaurs Group",
+    "city": "Noida",
+    "locality": "Sector 79",
+    "type": "Apartment",
+    "featured": true,
+    "photos": [
+      "gaur-sports-wood-1",
+      "gaur-sports-wood-2",
+      "gaur-sports-wood-3",
+      "gaur-sports-wood-4"
+    ],
+    "blurb": "Gaur Sportswood is a ready to move residential apartment project in Sector 79, Noida, with 3 bhk configurations.",
+    "price": 237.0,
+    "priceMax": 319.0,
+    "bhk": "3 BHK",
+    "possession": "2022",
+    "rera": "UPRERAPRJ3528",
+    "status": "Ready To Move",
+    "units": 819,
+    "towers": 11,
+    "floors": 27,
+    "acres": 9.88,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Park",
+      "Day Care",
+      "Banquet Hall",
+      "Gazebo",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Squash Court",
+      "Basketball Court",
+      "Skating Rink",
+      "Yoga Area",
+      "Aerobics Centre",
+      "Cricket Pitch",
+      "Volleyball Court",
+      "Lawn Tennis Court",
+      "Restaurant",
+      "Sun Deck",
+      "Party Lawn",
+      "Indoor Games",
+      "Chess",
+      "Billiards",
+      "Table Tennis",
+      "Jacuzzi",
+      "Sauna",
+      "Steam Room",
+      "Fountain",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "Manthan School",
+        "km": 2.5
+      },
+      {
+        "kind": "METRO",
+        "name": "Sector 101 Metro Station",
+        "km": 3.2
+      },
+      {
+        "kind": "MALL",
+        "name": "Noida Spectrum Mall",
+        "km": 3.7
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Regenta Central Hotel",
+        "km": 5.1
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Yatharth Super Specialty Hospital",
+        "km": 7.3
+      },
+      {
+        "kind": "GOLF COURSE",
+        "name": "Golf Course Noida",
+        "km": 9
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Amity University",
+        "km": 14
+      },
+      {
+        "kind": "AIRPORT",
+        "name": "Indira Gandhi International Airport",
+        "km": 34.6
+      }
+    ],
+    "developerAbout": "Gaurs Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "ajnara-ambrosia",
+    "name": "Ajnara Ambrosia",
+    "builder": "Ajnara Group",
+    "city": "Noida",
+    "locality": "Sector 118",
+    "type": "Apartment",
+    "featured": true,
+    "photos": [
+      "ajnara-ambrosia-1",
+      "ajnara-ambrosia-2",
+      "ajnara-ambrosia-3",
+      "ajnara-ambrosia-4"
+    ],
+    "blurb": "Ajnara Ambrosia is a ready to move residential apartment project in Sector 118, Noida, with 2 bhk, 3 bhk configurations.",
+    "price": 44.79,
+    "priceMax": 112.00000000000001,
+    "bhk": "2 BHK, 3 BHK",
+    "possession": "2022",
+    "rera": "UPRERAPRJ5814",
+    "status": "Ready To Move",
+    "units": 2032,
+    "towers": 14,
+    "floors": 32,
+    "acres": 18.0,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Golf Course",
+      "Kid's Play Area",
+      "Terrace Garden",
+      "Park",
+      "Banquet Hall",
+      "Gazebo",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Basketball Court",
+      "Yoga Area",
+      "Indoor Games",
+      "Pool Table",
+      "Spa",
+      "Sauna",
+      "Steam Room",
+      "Fountain",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "Global Indian International School",
+        "km": 5.1
+      },
+      {
+        "kind": "METRO",
+        "name": "Sector 51 Metro Station",
+        "km": 5.7
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Life Care Hospital",
+        "km": 6.2
+      },
+      {
+        "kind": "MALL",
+        "name": "Gaur City Mall",
+        "km": 7.6
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Radisson Blu",
+        "km": 9.6
+      },
+      {
+        "kind": "GOLF COURSE",
+        "name": "Golf Course Noida",
+        "km": 9.7
+      },
+      {
+        "kind": "AIRPORT",
+        "name": "Indira Gandhi Airport",
+        "km": 37.4
+      }
+    ],
+    "developerAbout": "Ajnara Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "nimbus-express-park-view-2",
+    "name": "Express Park View 2",
+    "builder": "Nimbus Projects",
+    "city": "Greater Noida West",
+    "locality": "Techzone 4",
+    "type": "Apartment",
+    "featured": true,
+    "photos": [
+      "nimbus-express-park-view-2-1",
+      "nimbus-express-park-view-2-2",
+      "nimbus-express-park-view-2-3",
+      "nimbus-express-park-view-2-4"
+    ],
+    "blurb": "Express Park View 2 is a ready to move residential apartment project in Techzone 4, Greater Noida West, with 2 bhk, 3 bhk, 4 bhk configurations.",
+    "price": 88.4,
+    "priceMax": 175.0,
+    "bhk": "2 BHK, 3 BHK, 4 BHK",
+    "possession": "2024",
+    "rera": "UPRERAPRJ555694",
+    "status": "Ready To Move",
+    "units": 1320,
+    "towers": 10,
+    "floors": 22,
+    "acres": 12.97,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Park",
+      "Gazebo",
+      "Amphitheatre",
+      "Jogging track",
+      "Badminton Court",
+      "Basketball Court",
+      "Skating Rink",
+      "Yoga Area",
+      "Lawn Tennis Court",
+      "Sun Deck",
+      "Party Lawn",
+      "Table Tennis",
+      "Sauna",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "COLLEGE",
+        "name": "Gautam Buddha University",
+        "km": 2.6
+      },
+      {
+        "kind": "SCHOOL",
+        "name": "Greater Valley School",
+        "km": 3.1
+      },
+      {
+        "kind": "MALL",
+        "name": "MSX Mall",
+        "km": 5.2
+      },
+      {
+        "kind": "METRO",
+        "name": "Sector 148 Metro Station",
+        "km": 5.4
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Kailash Hospital",
+        "km": 6.8
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Radisson Blu",
+        "km": 4.2
+      }
+    ],
+    "developerAbout": "Nimbus Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "ajnara-le-garden",
+    "name": "Ajnara Le Garden",
+    "builder": "Ajnara Group",
+    "city": "Greater Noida West",
+    "locality": "Sector 16",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "ajnara-le-garden-1",
+      "ajnara-le-garden-2",
+      "ajnara-le-garden-3",
+      "ajnara-le-garden-4"
+    ],
+    "blurb": "Ajnara Le Garden is a ready to move residential apartment project in Sector 16, Greater Noida West, with 2 bhk, 3 bhk, 4 bhk configurations.",
+    "price": 37.39,
+    "priceMax": 136.0,
+    "bhk": "2 BHK, 3 BHK, 4 BHK",
+    "possession": "2018",
+    "rera": "UPRERAPRJ3852",
+    "status": "Ready To Move",
+    "units": 2000,
+    "towers": 24,
+    "floors": 26,
+    "acres": 18.0,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Park",
+      "Banquet Hall",
+      "Gazebo",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Squash Court",
+      "Basketball Court",
+      "Skating Rink",
+      "Yoga Area",
+      "ATM",
+      "Cricket Pitch",
+      "Lawn Tennis Court",
+      "Library",
+      "Sun Deck",
+      "Billiards",
+      "Table Tennis",
+      "Jacuzzi",
+      "Sauna",
+      "Flower Garden",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "Aryan International School",
+        "km": 2.6
+      },
+      {
+        "kind": "MALL",
+        "name": "Gaur City Mall",
+        "km": 3.3
+      },
+      {
+        "kind": "HOTEL",
+        "name": "The Gaurs Sarovar",
+        "km": 4.3
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "ABES College of Engineering",
+        "km": 4.7
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Yatharth Super Specialty Hospital",
+        "km": 4.9
+      },
+      {
+        "kind": "METRO",
+        "name": "Sector 52 Metro Station",
+        "km": 9.6
+      },
+      {
+        "kind": "AIRPORT",
+        "name": "Indira Gandhi International Airport",
+        "km": 39.3
+      }
+    ],
+    "developerAbout": "Ajnara Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "arihant-ambar",
+    "name": "Arihant Ambar",
+    "builder": "Arihant Group",
+    "city": "Greater Noida West",
+    "locality": "Techzone 4",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "arihant-ambar-1",
+      "arihant-ambar-2",
+      "arihant-ambar-3",
+      "arihant-ambar-4"
+    ],
+    "blurb": "Arihant Ambar is a ready to move residential apartment project in Techzone 4, Greater Noida West, with 3 bhk, 2 bhk configurations.",
+    "price": 69.96,
+    "priceMax": 128.0,
+    "bhk": "3 BHK, 2 BHK",
+    "possession": "2019",
+    "rera": "UPRERAPRJ4569",
+    "status": "Ready To Move",
+    "units": 630,
+    "towers": 4,
+    "floors": 20,
+    "acres": 3.46,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Park",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Basketball Court",
+      "Skating Rink",
+      "Yoga Area",
+      "Cricket Pitch",
+      "Sun Deck",
+      "Party Lawn",
+      "Indoor Games",
+      "Table Tennis",
+      "Jacuzzi",
+      "Steam Room",
+      "Fountain",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "KC International School",
+        "km": 0.9
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Yatharth Super Specialty Hospital",
+        "km": 4.4
+      },
+      {
+        "kind": "METRO",
+        "name": "Sector 101 Metro Station",
+        "km": 8.5
+      },
+      {
+        "kind": "MALL",
+        "name": "Gaur City Mall",
+        "km": 9.2
+      },
+      {
+        "kind": "HOTEL",
+        "name": "The Gaurs Sarovar",
+        "km": 10
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "ABES Engineering College",
+        "km": 13.7
+      }
+    ],
+    "developerAbout": "Arihant Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "panchsheel-greens",
+    "name": "Panchsheel Greens",
+    "builder": "Panchsheel Group Builders",
+    "city": "Greater Noida West",
+    "locality": "Sector 16",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "panchsheel-greens-1",
+      "panchsheel-greens-2",
+      "panchsheel-greens-3",
+      "panchsheel-greens-4"
+    ],
+    "blurb": "Panchsheel Greens is a ready to move residential apartment project in Sector 16, Greater Noida West, with 2 bhk, 3 bhk, 4 bhk configurations.",
+    "price": 94.6,
+    "priceMax": 206.0,
+    "bhk": "2 BHK, 3 BHK, 4 BHK",
+    "possession": "2026",
+    "rera": "Applied",
+    "status": "Ready To Move",
+    "units": 1514,
+    "towers": 15,
+    "floors": 19,
+    "acres": 13.0,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Day Care",
+      "Park",
+      "Banquet Hall",
+      "Jogging Track",
+      "Badminton Court",
+      "Basketball Court",
+      "Party Lawn",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "The Wisdom Tree School",
+        "km": 1.6
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Metro University",
+        "km": 4.9
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Numed Super SpecialtyHospital",
+        "km": 5.2
+      },
+      {
+        "kind": "MALL",
+        "name": "Gaur City Centre Mall",
+        "km": 5.4
+      },
+      {
+        "kind": "METRO",
+        "name": "Sector 52 Metro Station",
+        "km": 11.7
+      },
+      {
+        "kind": "GOLF COURSE",
+        "name": "Golf Course Noida",
+        "km": 14.7
+      }
+    ],
+    "developerAbout": "Panchsheel Group Builders is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "gaur-aspire-centurian-park",
+    "name": "Gaur Aspire Centurian Park",
+    "builder": "Gaurs Group",
+    "city": "Greater Noida West",
+    "locality": "Techzone 4",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "gaur-aspire-centurian-park-1",
+      "gaur-aspire-centurian-park-2",
+      "gaur-aspire-centurian-park-3",
+      "gaur-aspire-centurian-park-4"
+    ],
+    "blurb": "Gaur Aspire Centurian Park is a new launch residential apartment project in Techzone 4, Greater Noida West, with 3 bhk, 4 bhk configurations.",
+    "price": 357.0,
+    "bhk": "3 BHK, 4 BHK",
+    "possession": "2026",
+    "rera": "UPRERAPRJ11256",
+    "status": "New Launch",
+    "units": 1000,
+    "towers": 10,
+    "floors": 32,
+    "acres": 12.0,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Landscape Garden",
+      "Gazebo",
+      "Jogging Track",
+      "Badminton Court",
+      "Basketball Court",
+      "Skating Rink",
+      "Yoga Area",
+      "Cricket Pitch",
+      "Volleyball Court",
+      "Lawn Tennis Court",
+      "Library",
+      "Pet Park",
+      "Billiards",
+      "Table Tennis",
+      "Jacuzzi",
+      "Fountain",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "Ramagya School",
+        "km": 9.3
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Crowne Plaza",
+        "km": 16
+      },
+      {
+        "kind": "MALL",
+        "name": "Gaur City Mall",
+        "km": 3.4
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Sharda Univerisity",
+        "km": 23
+      },
+      {
+        "kind": "GOLF COURSE",
+        "name": "Golf Course Noida",
+        "km": 13
+      },
+      {
+        "kind": "AIRPORT",
+        "name": "Indira Gandhi Airport",
+        "km": 40
+      }
+    ],
+    "developerAbout": "Gaurs Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "eldeco-7-peaks-residences",
+    "name": "Eldeco 7 Peaks Residences",
+    "builder": "Eldeco Group",
+    "city": "Greater Noida",
+    "locality": "Sector 10",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "eldeco-7-peaks-residences-1",
+      "eldeco-7-peaks-residences-2",
+      "eldeco-7-peaks-residences-3",
+      "eldeco-7-peaks-residences-4"
+    ],
+    "blurb": "Eldeco 7 Peaks Residences is a new launch residential apartment project in Sector 10, Greater Noida, with 3 bhk, 4 bhk configurations.",
+    "price": 240.0,
+    "priceMax": 351.0,
+    "bhk": "3 BHK, 4 BHK",
+    "possession": "2030",
+    "rera": "UPRERAPRJ106523/01/2026",
+    "status": "New Launch",
+    "units": 820,
+    "towers": 7,
+    "floors": 30,
+    "acres": 7.5,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Badminton Court",
+      "Pickleball Court",
+      "Mini Theater",
+      "Banquet Hall",
+      "Spa",
+      "Yoga Area",
+      "Restaurant",
+      "Party Lounge",
+      "Library",
+      "Day Care",
+      "Kid's Play Area",
+      "Music Room",
+      "Dance Room",
+      "Arts and Craft Room",
+      "Jogging Track",
+      "Cycling Track"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "Harvard Learning School",
+        "km": 4.3
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Fortis Hospital",
+        "km": 4.9
+      },
+      {
+        "kind": "MALL",
+        "name": "The Grand Venice Mall",
+        "km": 6.4
+      }
+    ],
+    "developerAbout": "Eldeco Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "renox-thrive",
+    "name": "Renox Thrive",
+    "builder": "Renox Group",
+    "city": "Greater Noida",
+    "locality": "Sector 10",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "renox-thrive-1",
+      "renox-thrive-2",
+      "renox-thrive-3",
+      "renox-thrive-4"
+    ],
+    "blurb": "Renox Thrive is a under construction residential apartment project in Sector 10, Greater Noida, with 4 bhk, 3 bhk configurations.",
+    "price": 142.0,
+    "priceMax": 238.0,
+    "bhk": "4 BHK, 3 BHK",
+    "possession": "2029",
+    "rera": "UPRERAPRJ742692/09/2024",
+    "status": "Under Construction",
+    "units": 350,
+    "towers": 4,
+    "floors": 25,
+    "acres": 3.03,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Amphitheatre",
+      "Jogging Track",
+      "Basketball Court",
+      "Pool Table"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "GD Goenka School",
+        "km": 2
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Yatharth Hospital Noida Extension",
+        "km": 6.5
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "JIMS College Noida Extension",
+        "km": 6.5
+      },
+      {
+        "kind": "MALL",
+        "name": "Gaur City Mall",
+        "km": 7.5
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Crowne Plaza Hotel",
+        "km": 10.9
+      },
+      {
+        "kind": "GOLF COURSE",
+        "name": "Golf Course Greater Noida",
+        "km": 11.6
+      }
+    ],
+    "developerAbout": "Renox Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "irish-platinum",
+    "name": "Irish Platinum",
+    "builder": "Irish Developers",
+    "city": "Greater Noida",
+    "locality": "Knowledge Park 5",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "irish-platinum-1",
+      "irish-platinum-2",
+      "irish-platinum-3"
+    ],
+    "blurb": "Irish Platinum is a under construction residential apartment project in Knowledge Park 5, Greater Noida, with 3 bhk, 4 bhk configurations.",
+    "price": 170.0,
+    "priceMax": 312.0,
+    "bhk": "3 BHK, 4 BHK",
+    "possession": "2029",
+    "rera": "UPRERAPRJ503189/03/2024",
+    "status": "Under Construction",
+    "units": 566,
+    "towers": 4,
+    "floors": 30,
+    "acres": 4.65,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Squash Court",
+      "Basketball Court",
+      "Skating Rink",
+      "Yoga Area",
+      "Cricket Pitch",
+      "Party Lawn",
+      "Fountain",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "GD Goenka International School",
+        "km": 3.7
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Arogya Hospital",
+        "km": 3.6
+      },
+      {
+        "kind": "MALL",
+        "name": "Gaur City Mall",
+        "km": 8.3
+      },
+      {
+        "kind": "HOTEL",
+        "name": "The Gaur Sarovar Hotel",
+        "km": 9.3
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "JIMS College Noida Extension",
+        "km": 7.3
+      },
+      {
+        "kind": "GOLF COURSE",
+        "name": "Golf Course Crossing Republic",
+        "km": 10.3
+      }
+    ],
+    "developerAbout": "Irish Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "apex-quebec",
+    "name": "Apex Quebec",
+    "builder": "Apex Group",
+    "city": "Ghaziabad",
+    "locality": "NH 24",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "apex-quebec-1",
+      "apex-quebec-2",
+      "apex-quebec-3"
+    ],
+    "blurb": "Apex Quebec is a under construction residential apartment project in NH 24, Ghaziabad, with 2 bhk, 3 bhk, 4 bhk configurations.",
+    "price": 104.0,
+    "priceMax": 305.0,
+    "bhk": "2 BHK, 3 BHK, 4 BHK",
+    "possession": "2026",
+    "rera": "UPRERAPRJ239050",
+    "status": "Under Construction",
+    "units": 701,
+    "towers": 5,
+    "floors": 33,
+    "acres": 4.88,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Landscape Garden",
+      "Jogging Track",
+      "Basketball Court",
+      "Lawn Tennis Court",
+      "Indoor Games",
+      "Car Parking",
+      "Community Hall"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "The Paradise School",
+        "km": 2.7
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Astha Hospital",
+        "km": 3.2
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "MMH College",
+        "km": 5.8
+      },
+      {
+        "kind": "METRO",
+        "name": "Noida Electronic City",
+        "km": 6.9
+      },
+      {
+        "kind": "MALL",
+        "name": "Shipra Mall Indrapuram",
+        "km": 8.2
+      }
+    ],
+    "developerAbout": "Apex Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "ramprastha-attalika",
+    "name": "Ramprastha Attalika",
+    "builder": "Ramprastha Group",
+    "city": "Ghaziabad",
+    "locality": "NH 24",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "ramprastha-attalika-1",
+      "ramprastha-attalika-2",
+      "ramprastha-attalika-3"
+    ],
+    "blurb": "Ramprastha Attalika is a under construction residential apartment project in NH 24, Ghaziabad, with 3 bhk, 4 bhk configurations.",
+    "price": 366.0,
+    "bhk": "3 BHK, 4 BHK",
+    "possession": "2026",
+    "rera": "UPRERAPRJ149247",
+    "status": "Under Construction",
+    "units": 137,
+    "towers": 4,
+    "floors": 29,
+    "acres": 4.05,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Yoga Area"
+    ],
+    "nearby": [
+      {
+        "kind": "METRO",
+        "name": "Vaishali Metro Station",
+        "km": 0.8
+      },
+      {
+        "kind": "MALL",
+        "name": "Ansal Plaza mall",
+        "km": 1.9
+      },
+      {
+        "kind": "SCHOOL",
+        "name": "Indrapuram Public School",
+        "km": 1.7
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Lovely Professional University",
+        "km": 1
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Radisson Blu Hotel",
+        "km": 3.2
+      },
+      {
+        "kind": "METRO",
+        "name": "Sahibabad Rapid Metro Station",
+        "km": 3.8
+      },
+      {
+        "kind": "AIRPORT",
+        "name": "Hindon Airport",
+        "km": 10.2
+      }
+    ],
+    "developerAbout": "Ramprastha Real Estate is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "ats-advantage",
+    "name": "ATS Advantage",
+    "builder": "ATS Infrastructure Ltd.",
+    "city": "Ghaziabad",
+    "locality": "NH 24",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "ats-advantage-1",
+      "ats-advantage-2"
+    ],
+    "blurb": "ATS Advantage is a ready to move residential apartment project in NH 24, Ghaziabad, with 2 bhk, 3 bhk, 4 bhk configurations.",
+    "price": 175.0,
+    "priceMax": 550.0,
+    "bhk": "2 BHK, 3 BHK, 4 BHK",
+    "possession": "2025",
+    "rera": "Applied",
+    "status": "Ready To Move",
+    "units": 1554,
+    "towers": 23,
+    "floors": 24,
+    "acres": 24.0,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club house",
+      "Landscape Garden",
+      "Gazebo",
+      "Amphitheatre",
+      "Jogging Track",
+      "Badminton Court",
+      "Squash Court",
+      "Basketball Court",
+      "Skating Rink",
+      "Cricket Pitch",
+      "Volleyball Court",
+      "Lawn Tennis Court",
+      "Sun Deck",
+      "Indoor Games",
+      "Billiards",
+      "Fountain",
+      "Car Parking",
+      "Kid's Play Area"
+    ],
+    "nearby": [
+      {
+        "kind": "MALL",
+        "name": "Indrapuram Habitat Centre",
+        "km": 0.7
+      },
+      {
+        "kind": "SCHOOL",
+        "name": "Presidium School Indrapuram",
+        "km": 1.5
+      },
+      {
+        "kind": "MALL",
+        "name": "Shipra Mall",
+        "km": 1.9
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Shanti Gopal Hospital",
+        "km": 2.2
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "IMS Law College",
+        "km": 2.7
+      },
+      {
+        "kind": "METRO",
+        "name": "Noida Electronic City Metro Station",
+        "km": 3.1
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Golden Tulip",
+        "km": 5.5
+      }
+    ],
+    "developerAbout": "ATS Infrastructure Ltd. is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "ace-verde",
+    "name": "Ace Verde",
+    "builder": "Ace Group",
+    "city": "Yamuna Expressway",
+    "locality": "Sector 22D",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "ace-verde-1",
+      "ace-verde-2",
+      "ace-verde-3",
+      "ace-verde-4"
+    ],
+    "blurb": "Ace Verde is a under construction residential apartment project in Sector 22D, Yamuna Expressway, with 1 bhk, 2 bhk, 3 bhk configurations.",
+    "price": 85.89,
+    "priceMax": 335.0,
+    "bhk": "1 BHK, 2 BHK, 3 BHK",
+    "possession": "2029",
+    "rera": "UPRERAPRJ913692/03/2025",
+    "status": "Under Construction",
+    "units": 1287,
+    "towers": 7,
+    "floors": 25,
+    "acres": 7.97,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Day Care",
+      "Kid's Play Area",
+      "Banquet Hall",
+      "Amphitheatre",
+      "Pilates Studios",
+      "Badminton Court",
+      "Basketball Court",
+      "Skating Rink",
+      "Yoga Area",
+      "Aerobics Centre",
+      "Cricket Pitch",
+      "Restaurant",
+      "Library",
+      "Card Room",
+      "Pool Table",
+      "Table Tennis",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "STADIUM",
+        "name": "Jaypee Sports City Cricket Stadium",
+        "km": 2.3
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Galgotia University",
+        "km": 4.8
+      },
+      {
+        "kind": "SCHOOL",
+        "name": "Gaur International School",
+        "km": 5.4
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Yatharth Super Specialty Hospital",
+        "km": 14.6
+      },
+      {
+        "kind": "HOTEL",
+        "name": "Radisson Blu",
+        "km": 15.1
+      },
+      {
+        "kind": "MALL",
+        "name": "The Grand Venice Mall",
+        "km": 17.1
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Kailash Hospital",
+        "km": 18.1
+      },
+      {
+        "kind": "METRO",
+        "name": "Sector 148 Metro Station",
+        "km": 20.5
+      }
+    ],
+    "developerAbout": "Ace Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "ace-terra",
+    "name": "Ace Terra",
+    "builder": "Ace Group",
+    "city": "Yamuna Expressway",
+    "locality": "Sector 22D",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "ace-terra-1",
+      "ace-terra-2",
+      "ace-terra-3",
+      "ace-terra-4"
+    ],
+    "blurb": "Ace Terra is a under construction residential apartment project in Sector 22D, Yamuna Expressway, with 3 bhk, 4 bhk configurations.",
+    "price": 195.0,
+    "priceMax": 333.0,
+    "bhk": "3 BHK, 4 BHK",
+    "possession": "2028",
+    "rera": "UPRERAPRJ683816/04/2024",
+    "status": "Under Construction",
+    "units": 298,
+    "towers": 12,
+    "floors": 25,
+    "acres": 10.98,
+    "amenities": [
+      "Swimming Pool",
+      "Club House",
+      "Kid's Play Area",
+      "Park",
+      "Banquet Hall",
+      "Lawn Tennis Court",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "SCHOOL",
+        "name": "Gaurs International School",
+        "km": 3.6
+      },
+      {
+        "kind": "HOSPITAL",
+        "name": "Divya Multi Specialty Hospital",
+        "km": 6.3
+      },
+      {
+        "kind": "STADIUM",
+        "name": "Tehra Cricket Stadium",
+        "km": 7.9
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Noida International University",
+        "km": 10.5
+      },
+      {
+        "kind": "MALL",
+        "name": "The Grand Venice Mall",
+        "km": 22.3
+      },
+      {
+        "kind": "METRO",
+        "name": "Delta 1 Metro Station",
+        "km": 24.7
+      }
+    ],
+    "developerAbout": "Ace Group is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "horizon-belmond",
+    "name": "Horizon Belmond",
+    "builder": "Horizon Group Mohali",
+    "city": "Mohali",
+    "locality": "Sector 88",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "horizon-belmond-1",
+      "horizon-belmond-2",
+      "horizon-belmond-3"
+    ],
+    "blurb": "Horizon Belmond is a under construction residential apartment project in Sector 88, Mohali, with 4 bhk, 3 bhk configurations.",
+    "price": 129.0,
+    "priceMax": 272.0,
+    "bhk": "4 BHK, 3 BHK",
+    "possession": "2027",
+    "rera": "PBRERA-SAS81-PR0813",
+    "status": "Under Construction",
+    "units": 340,
+    "towers": 8,
+    "floors": 30,
+    "acres": 12.54,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Club House",
+      "Kid's Play Area",
+      "Park",
+      "Banquet Hall",
+      "Gazebo",
+      "Amphitheatre",
+      "Badminton Court",
+      "Basketball Court",
+      "Yoga Area",
+      "Aerobic Centre",
+      "Cricket Pitch",
+      "Restaurant",
+      "Cafeteria",
+      "Library",
+      "Pet Park",
+      "Party Lawn",
+      "Card Room",
+      "Indoor Games",
+      "Billiards",
+      "Fountain",
+      "Car Parking"
+    ],
+    "nearby": [
+      {
+        "kind": "HOSPITAL",
+        "name": "Sohana Hospital, Mohali",
+        "km": 0.85
+      },
+      {
+        "kind": "SCHOOL",
+        "name": "Shri Hemkunt Public School",
+        "km": 2.6
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Chandigarh Group of Colleges",
+        "km": 3.4
+      },
+      {
+        "kind": "MALL",
+        "name": "VR Punjab Mall",
+        "km": 7.7
+      }
+    ],
+    "developerAbout": "Horizon Group Mohali is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  },
+  {
+    "slug": "the-medallion-aurum",
+    "name": "The Medallion Aurum",
+    "builder": "The Medallion",
+    "city": "Mohali",
+    "locality": "Sector 67",
+    "type": "Apartment",
+    "featured": false,
+    "photos": [
+      "the-medallion-aurum-1",
+      "the-medallion-aurum-2",
+      "the-medallion-aurum-3"
+    ],
+    "blurb": "The Medallion Aurum is a under construction residential apartment project in Sector 67, Mohali, with 3 bhk, 4 bhk configurations.",
+    "price": 325.0,
+    "priceMax": 429.0,
+    "bhk": "3 BHK, 4 BHK",
+    "possession": "2026",
+    "rera": "PBRERA-SAS81-PR0866",
+    "status": "Under Construction",
+    "units": 8208,
+    "towers": 12,
+    "floors": 19,
+    "acres": 12.61,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Clubhouse",
+      "Spa and Sauna",
+      "Indoor games area",
+      "Terrace Lounge",
+      "Cricket Pitch",
+      "Lawn Tennis Court",
+      "Basketball Court",
+      "Volleyball Court",
+      "Gaming Zone",
+      "Art and Craft Studio"
+    ],
+    "nearby": [
+      {
+        "kind": "HOSPITAL",
+        "name": "Fortis Hospital",
+        "km": 3.4
+      },
+      {
+        "kind": "SCHOOL",
+        "name": "Manav Rachna School",
+        "km": 4.9
+      },
+      {
+        "kind": "COLLEGE",
+        "name": "Amity University",
+        "km": 5.9
+      },
+      {
+        "kind": "MALL",
+        "name": "Elante Mall",
+        "km": 9.5
+      },
+      {
+        "kind": "AIRPORT",
+        "name": "Chandigarh International Airport",
+        "km": 7.4
+      }
+    ],
+    "developerAbout": "Turnstone Realty LLP is listed as the developer. Verify current approvals, RERA records, pricing and availability directly before purchase."
+  }
+];
 
 export const fmtPrice = (l?: number) => (l == null ? "Price on request" : l >= 100 ? `₹ ${+(l / 100).toFixed(2)} Cr` : `₹ ${l} L`);
 export const getListing = (slug: string) => LISTINGS.find((l) => l.slug === slug);

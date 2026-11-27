@@ -12,10 +12,10 @@ export const metadata: Metadata = { title: "About", description: "How we help yo
 const STEPS = [[Search, "Listen", "You tell us the city, budget and the life you want."], [ListChecks, "Shortlist", "We narrow the field to projects that genuinely fit."], [CalendarCheck, "Visit", "We arrange site visits and answer the hard questions."], [Handshake, "Complete", "Loan help, paperwork and registration, with one contact."]] as const;
 
 export default function About() {
-  const p = pic("living-room");
+  const p = pic("the-arista-luxe-1");
   return (
     <>
-      <PageHero title="We help you choose with confidence" photo="powai-night" crumb="About" />
+      <PageHero title="We help you choose with confidence" photo="nimbus-express-park-view-2-1" crumb="About" />
       <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-8 md:py-20 lg:px-12">
         <div className="grid items-center gap-8 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-sand card-shadow-lg lg:aspect-[4/5]"><Image src={p.src} placeholder="blur" blurDataURL={p.blur} alt={p.alt} fill priority sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" /></Reveal>

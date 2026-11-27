@@ -13,7 +13,12 @@ import { TrustRow } from "@/components/site/trust-row";
 import { cn } from "@/lib/utils";
 
 const SLIDES: { k: PhotoKey; label: string }[] = [
-  { k: "worli", label: "Mumbai" }, { k: "gurgaon", label: "Gurugram" }, { k: "kokapet", label: "Hyderabad" }, { k: "powai-night", label: "Powai, Mumbai" },
+  { k: "the-arista-luxe-1", label: "Noida" },
+  { k: "nimbus-express-park-view-2-1", label: "Greater Noida West" },
+  { k: "eldeco-7-peaks-residences-1", label: "Greater Noida" },
+  { k: "apex-quebec-1", label: "Ghaziabad" },
+  { k: "ace-verde-1", label: "Yamuna Expressway" },
+  { k: "horizon-belmond-1", label: "Mohali" },
 ];
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -44,9 +49,9 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 pt-24 md:px-8 md:pt-32 lg:grid-cols-[1fr_380px] lg:gap-16 lg:px-12">
         <div>
-          <span style={{ animationDelay: ".1s" }} className="animate-rise mb-4 hidden items-center gap-2 rounded-[8px] border border-white/25 bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold backdrop-blur-md sm:inline-flex"><span className="size-1.5 rounded-full bg-bronze-2" />Mumbai, Bengaluru, Hyderabad, Pune</span>
-          <h1 style={{ animationDelay: "0.2s" }} className="animate-rise max-w-[16ch] text-[clamp(2rem,5.2vw,4.6rem)] font-bold leading-[1.05] tracking-[-0.035em]">Find the right address in India’s top cities.</h1>
-          <p style={{ animationDelay: "0.4s" }} className="animate-rise mt-3 max-w-md text-[15px] text-white/85 md:mt-5 md:text-lg">Landmark residences from Lodha, Prestige, Hiranandani, Brigade and more. Talk to an advisor, free.</p>
+          <span style={{ animationDelay: ".1s" }} className="animate-rise mb-4 hidden items-center gap-2 rounded-[8px] border border-white/25 bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold backdrop-blur-md sm:inline-flex"><span className="size-1.5 rounded-full bg-bronze-2" />Noida · Greater Noida · Ghaziabad · Mohali</span>
+          <h1 style={{ animationDelay: "0.2s" }} className="animate-rise max-w-[16ch] text-[clamp(2rem,5.2vw,4.6rem)] font-bold leading-[1.05] tracking-[-0.035em]">Premium residential properties across India.</h1>
+          <p style={{ animationDelay: "0.4s" }} className="animate-rise mt-3 max-w-md text-[15px] text-white/85 md:mt-5 md:text-lg">Explore apartments and residences by city, developer and budget. Compare prices, amenities, possession timelines and RERA details.</p>
           <div style={{ animationDelay: "0.55s" }} className="animate-rise mt-5 flex flex-wrap gap-2.5 md:mt-7 md:gap-3">
             <LeadButton kind="callback" variant="bronze" size="lg" className="h-12 px-5 md:h-14 md:px-9"><PhoneCall />Get a call back</LeadButton>
             <a href={waLink()} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "hero" })} className={buttonClass({ variant: "glass", size: "lg", className: "h-12 px-5 md:h-14 md:px-9" })}><MessageCircle />WhatsApp</a>

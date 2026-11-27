@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Properties", description: "Search re
 export default function PropertiesPage() {
   return (
     <>
-      <PageHero title="Find your next home" text="Filter by city, developer and type. Save the ones you like." photo="kokapet" crumb="Properties" />
+      <PageHero title="Find your next home" text="Filter by city, developer and type. Save the ones you like." photo="nimbus-express-park-view-2-1" crumb="Properties" />
       <Suspense fallback={<ListingsSkeleton />}>
         <Explorer />
       </Suspense>

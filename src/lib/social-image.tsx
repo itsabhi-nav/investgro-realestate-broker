@@ -65,7 +65,7 @@ export const socialImage = (
         <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.04 }}>{title}</div>
         <div style={{ marginTop: 28, color: "#ddd5c7", fontSize: 27 }}>{subtitle}</div>
       </div>
-      <div style={{ color: "#d8b77a", fontSize: 20, letterSpacing: 3 }}>MUMBAI · BENGALURU · HYDERABAD · PUNE</div>
+      <div style={{ color: "#d8b77a", fontSize: 18, letterSpacing: 2 }}>NOIDA · GREATER NOIDA · GHAZIABAD · YAMUNA EXPRESSWAY · MOHALI</div>
     </div>,
     { width: 1200, height: 630 },
   );

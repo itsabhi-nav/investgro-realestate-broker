@@ -19,7 +19,8 @@ export function PropertyCard({ l, priority, className, horizontal, mobileRow, ac
           <span className="rounded-[6px] bg-white/90 px-2.5 py-1 text-[12px] font-semibold backdrop-blur">{l.city}</span>
           {l.featured && <span className="rounded-[6px] bg-bronze-2 px-2.5 py-1 text-[12px] font-bold text-ink">Featured</span>}
         </div>
-        <ShortlistButton slug={l.slug} name={l.name} className={cn("absolute right-3 top-3", mobileRow ? "size-8 [&_svg]:size-4 md:size-10 md:[&_svg]:size-5" : "size-10")} />
+        {l.status && <span className={cn("absolute right-3 top-3 rounded-[6px] bg-forest/90 px-2.5 py-1 text-[11px] font-semibold text-ivory backdrop-blur", mobileRow && "hidden md:block")}>{l.status}</span>}
+        <ShortlistButton slug={l.slug} name={l.name} className={cn("absolute right-3 top-11", mobileRow ? "size-8 [&_svg]:size-4 md:size-10 md:[&_svg]:size-5" : "size-10")} />
         <div className={cn("absolute inset-x-3 bottom-3 text-white", mobileRow && "hidden md:block")}>
           <p className="text-[11px] font-medium text-white/80">Starting</p>
           <p className="text-lg font-bold leading-tight tracking-tight">{fmtPrice(l.price)}</p>

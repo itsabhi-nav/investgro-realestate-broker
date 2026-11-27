@@ -23,9 +23,9 @@ const cond = Barlow_Condensed({ subsets: ["latin"], weight: ["400", "500", "600"
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
   title: { default: `${SITE.name} | Homes from India’s leading developers`, template: `%s | ${SITE.name}` },
-  description: "Landmark residences from Lodha, Prestige, Hiranandani, Brigade and more in Mumbai, Bengaluru, Hyderabad and Pune.",
+  description: "Explore 20 residences across Noida, Greater Noida, Ghaziabad, Yamuna Expressway and Mohali.",
   applicationName: SITE.name,
-  keywords: ["real estate", "premium homes", "apartments", "Mumbai", "Bengaluru", "Hyderabad", "Pune"],
+  keywords: ["real estate", "premium homes", "apartments", "Noida", "Greater Noida", "Ghaziabad", "Yamuna Expressway", "Mohali"],
   openGraph: {
     type: "website",
     locale: "en_IN",

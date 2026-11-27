@@ -6,7 +6,7 @@ import { Reveal } from "@/components/site/reveal";
 import { buttonClass } from "@/components/ui/button";
 
 export function CtaBand() {
-  const p = pic("powai-night");
+  const p = pic("apex-quebec-1");
   return (
     <section id="visit" className="py-12 md:py-24"><div className="mx-auto max-w-[1440px] px-5 md:px-8 lg:px-12">
       <div className="relative isolate overflow-hidden rounded-[24px] bg-ink text-white card-shadow-lg">

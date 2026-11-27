@@ -20,7 +20,7 @@ const wrap = "mx-auto max-w-[1440px] px-5 md:px-8 lg:px-12";
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 export default function Home() {
   const tel = SITE.phone.replace(/\s/g, "");
-  const more = [...LISTINGS.filter((l) => !l.featured), ...LISTINGS.filter((l) => l.featured)];
+  const more = LISTINGS.filter((l) => !l.featured);
   return (
     <>
       <Hero />
@@ -38,7 +38,7 @@ export default function Home() {
       </div></section>
 
       <section className="py-12 md:py-24"><div className={wrap}>
-        <SectionHead title="More projects" text="Established communities across four cities." action={<Link href="/properties" className={buttonClass({ variant: "line", size: "sm" })}>See all</Link>} />
+        <SectionHead title="More projects" text="Established communities across six NCR and North India markets." action={<Link href="/properties" className={buttonClass({ variant: "line", size: "sm" })}>See all</Link>} />
         <div className="hidden md:block"><Carousel items={more} /></div>
         <div className="grid gap-3 md:hidden">{more.slice(0, 4).map((l) => <PropertyCard key={l.slug} l={l} mobileRow />)}<Link href="/properties" className={buttonClass({ variant: "line", className: "w-full" })}>See all {LISTINGS.length} properties</Link></div>
       </div></section>
