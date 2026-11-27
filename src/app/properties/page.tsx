@@ -5,7 +5,7 @@ import { ListingsSkeleton } from "@/components/site/skeletons";
 import { PageHero } from "@/components/site/page-hero";
 import { RecentlyViewed } from "@/components/site/recent";
 
-export const metadata: Metadata = { title: "Properties", description: "Search residences by city, developer and property type." };
+export const metadata: Metadata = { title: "Properties", description: "Search residences by city, developer and property type.", alternates: { canonical: "/properties" }, openGraph: { url: "/properties" } };
 
 export default function PropertiesPage() {
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE } from "@/lib/data";
 import { LegalPage } from "@/components/site/legal-page";
 
-export const metadata: Metadata = { title: "Terms of Use" };
+export const metadata: Metadata = { title: "Terms of Use", alternates: { canonical: "/terms" }, openGraph: { url: "/terms" } };
 // Starter text. Have it reviewed by your legal advisor before launch.
 export default function Terms() {
   return (

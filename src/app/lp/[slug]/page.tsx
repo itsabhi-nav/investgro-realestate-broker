@@ -15,7 +15,15 @@ export function generateStaticParams() { return LISTINGS.map((l) => ({ slug: l.s
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const d = getLanding((await params).slug);
   if (!d) return {};
-  return { title: `${d.l.name}, ${d.l.city}. Request a private preview`, description: d.c.sub, robots: { index: false, follow: false }, openGraph: { images: [pic(d.l.photos[0]).src] } };
+  const title = `${d.l.name}, ${d.l.city}. Request a private preview`;
+  const photo = pic(d.l.photos[0]);
+  return {
+    title,
+    description: d.c.sub,
+    robots: { index: false, follow: false },
+    openGraph: { title, description: d.c.sub, url: `/lp/${d.l.slug}`, type: "website", images: [{ url: photo.src, width: photo.w, height: photo.h, alt: photo.alt }] },
+    twitter: { card: "summary_large_image", title, description: d.c.sub, images: [photo.src] },
+  };
 }
 
 const wrap = "mx-auto max-w-[1320px] px-4 md:px-8";

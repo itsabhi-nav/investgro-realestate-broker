@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LISTINGS, SITE } from "@/lib/data";
 import { Hero } from "@/components/home/hero";
@@ -16,6 +17,7 @@ import { Reveal, SectionHead } from "@/components/site/reveal";
 import { buttonClass } from "@/components/ui/button";
 
 const wrap = "mx-auto max-w-[1440px] px-5 md:px-8 lg:px-12";
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 export default function Home() {
   const tel = SITE.phone.replace(/\s/g, "");
   const more = [...LISTINGS.filter((l) => !l.featured), ...LISTINGS.filter((l) => l.featured)];

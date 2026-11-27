@@ -28,7 +28,17 @@ export function generateStaticParams() { return LISTINGS.map((l) => ({ slug: l.s
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const l = getListing((await params).slug);
   if (!l) return {};
-  return { title: `${l.name}, ${l.locality}, ${l.city}`, description: `${l.name} by ${l.builder} in ${l.locality}, ${l.city}. ${l.blurb}`, openGraph: { images: [pic(l.photos[0]).src] } };
+  const title = `${l.name}, ${l.locality}, ${l.city}`;
+  const description = `${l.name} by ${l.builder} in ${l.locality}, ${l.city}. ${l.blurb}`;
+  const url = `/properties/${l.slug}`;
+  const photo = pic(l.photos[0]);
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "article", images: [{ url: photo.src, width: photo.w, height: photo.h, alt: photo.alt }] },
+    twitter: { card: "summary_large_image", title, description, images: [photo.src] },
+  };
 }
 
 const AMENITY_ICON: Record<string, IconType> = { Clubhouse: Building, "Swimming pool": Waves, "Fitness centre": Dumbbell, "Landscaped gardens": Trees, "Children’s play area": Baby, "Jogging track": Footprints, "Indoor games": Gamepad2, "Multi-level parking": Car, "24 hour security": ShieldCheck, "Power backup": Zap };

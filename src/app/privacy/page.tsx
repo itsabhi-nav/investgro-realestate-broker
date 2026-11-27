@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE } from "@/lib/data";
 import { LegalPage } from "@/components/site/legal-page";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" }, openGraph: { url: "/privacy" } };
 // Starter text. Have it reviewed by your legal advisor before launch.
 export default function Privacy() {
   return (

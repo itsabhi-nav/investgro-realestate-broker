@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
 
-export const metadata: Metadata = { title: "Cookie Policy" };
+export const metadata: Metadata = { title: "Cookie Policy", alternates: { canonical: "/cookies" }, openGraph: { url: "/cookies" } };
 // Starter text. Update it if you add analytics or advertising tags.
 export default function Cookies() {
   return (

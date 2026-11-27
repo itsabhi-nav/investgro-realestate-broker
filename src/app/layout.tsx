@@ -15,14 +15,29 @@ import { MobileBar } from "@/components/site/mobile-bar";
 import { RouteProgress } from "@/components/site/route-progress";
 import { BackToTop } from "@/components/site/back-to-top";
 import { ContactDock } from "@/components/site/contact-dock";
+import { SITE_URL } from "@/lib/site-url";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const cond = Barlow_Condensed({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-condensed", display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: SITE_URL,
   title: { default: `${SITE.name} | Homes from India’s leading developers`, template: `%s | ${SITE.name}` },
   description: "Landmark residences from Lodha, Prestige, Hiranandani, Brigade and more in Mumbai, Bengaluru, Hyderabad and Pune.",
+  applicationName: SITE.name,
+  keywords: ["real estate", "premium homes", "apartments", "Mumbai", "Bengaluru", "Hyderabad", "Pune"],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: SITE.name,
+    title: `${SITE.name} | Homes from India’s leading developers`,
+    description: "Discover, compare and shortlist landmark residences from India’s leading developers.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} | Homes from India’s leading developers`,
+    description: "Discover, compare and shortlist landmark residences from India’s leading developers.",
+  },
 };
 export const viewport: Viewport = { themeColor: "#14302a", width: "device-width", initialScale: 1 };
 

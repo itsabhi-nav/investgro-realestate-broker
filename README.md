@@ -26,7 +26,11 @@ Other commands:
 | `npm run lint` | ESLint |
 | `npm run blur` | Regenerate image blur placeholders after adding photos |
 
-Optional: copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to your real domain before deploying.
+No API keys or secret environment variables are required. Before sharing or deploying, set
+`NEXT_PUBLIC_SITE_URL` to the exact public HTTPS origin (for example,
+`https://homes.example.com`), then redeploy. On Vercel, the production URL is detected
+from `VERCEL_PROJECT_PRODUCTION_URL` when this variable is not set. The localhost default
+is suitable only for local development.
 
 ## Where things live
 

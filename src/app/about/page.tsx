@@ -8,7 +8,7 @@ import { Reveal } from "@/components/site/reveal";
 import { PageHero } from "@/components/site/page-hero";
 import { buttonClass } from "@/components/ui/button";
 
-export const metadata: Metadata = { title: "About", description: "How we help you choose a home with confidence." };
+export const metadata: Metadata = { title: "About", description: "How we help you choose a home with confidence.", alternates: { canonical: "/about" }, openGraph: { url: "/about" } };
 const STEPS = [[Search, "Listen", "You tell us the city, budget and the life you want."], [ListChecks, "Shortlist", "We narrow the field to projects that genuinely fit."], [CalendarCheck, "Visit", "We arrange site visits and answer the hard questions."], [Handshake, "Complete", "Loan help, paperwork and registration, with one contact."]] as const;
 
 export default function About() {

@@ -5,7 +5,7 @@ import { ContactTabs } from "@/components/site/contact-tabs";
 import { IconBadge } from "@/components/ui/icon-badge";
 import { PageHero } from "@/components/site/page-hero";
 
-export const metadata: Metadata = { title: "Contact", description: "Send an enquiry or book a site visit, call or video walkthrough." };
+export const metadata: Metadata = { title: "Contact", description: "Send an enquiry or book a site visit, call or video walkthrough.", alternates: { canonical: "/contact" }, openGraph: { url: "/contact" } };
 export default async function Contact({ searchParams }: { searchParams: Promise<{ property?: string }> }) {
   const { property } = await searchParams;
   const tel = SITE.phone.replace(/\s/g, "");
