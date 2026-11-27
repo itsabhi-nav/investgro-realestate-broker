@@ -42,8 +42,14 @@ export function RouteProgress() {
 
   useEffect(finish, [path]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div aria-hidden className={`pointer-events-none fixed inset-x-0 top-0 z-[950] h-[3px] transition-opacity duration-300 ${show ? "opacity-100" : "opacity-0"}`}>
-      <div className="h-full origin-left bg-bronze-2 shadow-[0_0_10px_rgb(210_174_107/0.7)] transition-transform duration-200 ease-out" style={{ transform: `scaleX(${p / 100})` }} />
-    </div>
+    <>
+      <div aria-hidden className={`pointer-events-none fixed inset-x-0 top-0 z-[950] h-[3px] transition-opacity duration-300 ${show ? "opacity-100" : "opacity-0"}`}>
+        <div className="h-full origin-left bg-bronze-2 shadow-[0_0_10px_rgb(210_174_107/0.7)] transition-transform duration-200 ease-out" style={{ transform: `scaleX(${p / 100})` }} />
+      </div>
+      <div aria-live="polite" className={`pointer-events-none fixed right-4 top-[calc(env(safe-area-inset-top)+12px)] z-[949] flex h-10 items-center gap-2.5 rounded-full border border-white/10 bg-forest px-3.5 text-[12px] font-semibold text-ivory shadow-[0_12px_36px_rgb(7_20_17/0.28)] transition-[opacity,transform] duration-300 md:right-5 md:top-5 ${show ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}>
+        <span className="route-spinner size-3.5 rounded-full border-2 border-bronze-2/35 border-t-bronze-2" />
+        Loading
+      </div>
+    </>
   );
 }

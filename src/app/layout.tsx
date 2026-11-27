@@ -16,6 +16,7 @@ import { RouteProgress } from "@/components/site/route-progress";
 import { BackToTop } from "@/components/site/back-to-top";
 import { ContactDock } from "@/components/site/contact-dock";
 import { SITE_URL } from "@/lib/site-url";
+import { SiteLoader } from "@/components/site/site-loader";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const cond = Barlow_Condensed({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-condensed", display: "swap", preload: false });
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${cond.variable}`}>
       <body>
+        <SiteLoader />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:rounded-[8px] focus:bg-forest focus:px-5 focus:py-3 focus:text-ivory">Skip to content</a>
         <ShortlistProvider>
         <CompareProvider>
