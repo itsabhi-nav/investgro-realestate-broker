@@ -12,7 +12,7 @@ export type PhotoKey = keyof typeof PH;
 type Photo = { w: number; h: number; alt: string; by: string; lic: string; page: string; src: string };
 export const PH = {
   "prestige-sector-150-1": { src: "/images/prestige-sector-150-1.jpg", w: 1400, h: 800, alt: "Illustrative artist impression of residential towers", by: "prestigenoidaproject.com", lic: "Permission for reuse unverified", page: "prestige-sector-150" },
-  "prestige-sector-150-2": { src: "/images/prestige-sector-150-2.jpg", w: 1400, h: 800, alt: "Illustrative view of residential buildings and gardens", by: "prestigenoidaproject.com", lic: "Permission for reuse unverified", page: "prestige-sector-150" },
+  "prestige-sector-150-2": { src: "/images/prestige-sector-150-details.jpg", w: 447, h: 447, alt: "Prestige Sector 150 Noida project information graphic", by: "Client supplied", lic: "Client supplied; verify image rights", page: "prestige-sector-150" },
   "prestige-sector-150-3": { src: "/images/prestige-sector-150-3.jpg", w: 1200, h: 1200, alt: "Illustrative view of a clubhouse and pool", by: "prestigenoidaproject.com", lic: "Permission for reuse unverified", page: "prestige-sector-150" },
   "the-arista-luxe-1": {
     "src": "/images/the-arista-luxe-1.jpg",

@@ -83,7 +83,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
           <ul className="mt-7 flex flex-wrap gap-2">{["Location", "Developer", "Lifestyle"].map((t) => <li key={t} className="border border-[#0b0b0b] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em]">{t}</li>)}</ul>
           <PreviewButton from="destination" variant="dark" className="mt-8 w-full sm:w-auto">Get price and floor plans</PreviewButton>
         </div>
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#e8e6e0] lg:aspect-[4/4.6]"><Image src={p2.src} alt={p2.alt} fill sizes="(min-width:1024px) 45vw, 100vw" placeholder="blur" blurDataURL={p2.blur} className="object-cover" /></div>
+        <div className={`relative w-full overflow-hidden bg-[#e8e6e0] ${isPrestige150 ? "aspect-square" : "aspect-[4/5] lg:aspect-[4/4.6]"}`}><Image src={p2.src} alt={p2.alt} fill sizes="(min-width:1024px) 45vw, 100vw" placeholder="blur" blurDataURL={p2.blur} className={isPrestige150 ? "object-contain" : "object-cover"} /></div>
       </div></section>
 
       {/* GALLERY */}
