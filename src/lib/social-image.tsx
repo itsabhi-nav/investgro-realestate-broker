@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 export const socialImage = (
   title = "Homes from India’s leading developers",
@@ -43,22 +45,9 @@ export const socialImage = (
         ))}
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-        <div
-          style={{
-            width: 54,
-            height: 54,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            borderRadius: 14,
-            color: "#14302a",
-            background: "#d8b77a",
-            fontSize: 38,
-            fontWeight: 800,
-          }}
-        >
-          I
-        </div>
+        {/* ImageResponse embeds the local icon into the generated social preview. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="" width={64} height={64} src={`data:image/png;base64,${readFileSync(join(process.cwd(), "src/app/icon.png")).toString("base64")}`} style={{ borderRadius: 10 }} />
         <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: 7 }}>INVESTGRO</div>
       </div>
       <div style={{ display: "flex", maxWidth: 900, flexDirection: "column" }}>

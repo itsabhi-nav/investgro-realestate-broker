@@ -9,6 +9,7 @@ import { telHref } from "@/lib/contact";
 import { Gallery } from "@/components/property/gallery";
 import { Nearby } from "@/components/property/nearby";
 import { LpBar, LpDock, LpHero, LpNav, LpProvider, LpTrack, PreviewButton, PreviewForm } from "@/components/landing/lp";
+import { Logo } from "@/components/site/logo";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return LISTINGS.map((l) => ({ slug: l.slug })); }
@@ -185,7 +186,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       <footer className="bg-[#0b0b0b] px-4 pb-28 pt-2 text-white lg:pb-10">
         <div className="mx-auto max-w-[1320px] md:px-4">
           <div className="flex flex-col gap-4 border-t border-white/12 py-8 sm:flex-row sm:items-center sm:justify-between">
-            <div><p className="font-cond text-2xl font-medium uppercase tracking-[0.2em]">{SITE.name}</p><p className="mt-1 text-[14px] text-white/65">Looking for something else? Browse every project.</p></div>
+            <div><Logo /><p className="mt-1 text-[14px] text-white/65">Looking for something else? Browse every project.</p></div>
             <div className="flex flex-col gap-2 sm:flex-row"><Link href="/properties" className="inline-flex h-11 items-center justify-center bg-white px-6 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0b0b0b] hover:bg-[#e8e6e0]">Explore all properties</Link><Link href="/" className="inline-flex h-11 items-center justify-center border border-white/50 px-6 text-[12px] font-semibold uppercase tracking-[0.14em] hover:bg-white hover:text-[#0b0b0b]">Visit {SITE.name}</Link></div>
           </div>
           <div className="grid gap-4 border-t border-white/12 pt-6 lg:grid-cols-[1fr_auto] lg:items-end">

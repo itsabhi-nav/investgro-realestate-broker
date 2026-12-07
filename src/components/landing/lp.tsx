@@ -7,6 +7,7 @@ import { ArrowUp, CalendarCheck, IndianRupee, MessageCircle, Phone, X } from "@/
 import { pic, SITE, type PhotoKey } from "@/lib/data";
 import { enquiryWhatsAppLink, telHref, track, waForProperty } from "@/lib/contact";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/site/logo";
 
 /* ---------- preview request (the one conversion action on the page) ---------- */
 const Ctx = createContext<{ open: (from?: string, kind?: "price" | "visit") => void } | null>(null);
@@ -91,7 +92,7 @@ export function LpNav({ property }: { property: string }) {
   return (
     <header className="sticky top-0 z-[300] border-b border-white/10 bg-[#0b0b0b]/92 text-white backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-4 px-4 md:h-[68px] md:px-8">
-        <Link href="/" title="Visit the main website" className="font-cond text-[1.55rem] font-medium uppercase tracking-[0.2em]">{SITE.name}</Link>
+        <Link href="/" title="Visit the main website"><Logo /></Link>
         <nav aria-label="Page sections" className="hidden items-center gap-8 lg:flex">{links.map(([h, t]) => <a key={h} href={h} className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/75 transition-colors hover:text-white">{t}</a>)}<Link href="/properties" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/75 underline decoration-white/30 underline-offset-[6px] transition-colors hover:text-white">All properties</Link></nav>
         <div className="flex items-center gap-3">
           <a href={telHref} onClick={() => track("call_click", { from: "lp_nav", property })} className="hidden items-center gap-2 text-[13px] font-semibold tracking-wide text-white/90 hover:text-white md:inline-flex"><Phone className="size-[18px]" />{SITE.phone}</a>

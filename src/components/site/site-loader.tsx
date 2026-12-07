@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Logo } from "./logo";
 
 export function SiteLoader() {
   const [visible, setVisible] = useState(true);
@@ -33,9 +34,7 @@ export function SiteLoader() {
       className="loader-screen fixed inset-0 z-[9999] grid place-items-center bg-forest text-ivory"
     >
       <div className="grid justify-items-center gap-5">
-        <div className="loader-mark grid size-16 place-items-center rounded-[18px] border border-bronze-2/40 bg-white/5">
-          <span className="font-cond text-[42px] font-semibold leading-none text-bronze-2">I</span>
-        </div>
+        <Logo />
         <div className="grid justify-items-center gap-2">
           <p className="text-[16px] font-bold tracking-[0.22em]">INVESTGRO</p>
           <div className="loader-track h-[3px] w-28 overflow-hidden rounded-full bg-white/15">
