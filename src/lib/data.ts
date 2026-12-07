@@ -745,10 +745,10 @@ export const LISTINGS: Listing[] = [
   {
     slug: "prestige-sector-150", name: "Prestige Sector 150", builder: "Prestige Group", city: "Noida", locality: "Sector 150", type: "Apartment", featured: false,
     photos: ["prestige-sector-150-1", "prestige-sector-150-2", "prestige-sector-150-3"],
-    blurb: "Prestige Group has identified a planned residential project in Sector 150, Noida. Project details, availability, prices and approvals should be confirmed with the developer.",
+    blurb: "Discover Prestige Sector 150, a planned residential project in Noida. Explore the location, proposed amenities and project details with our team.",
     amenities: ["Clubhouse", "Swimming pool", "Fitness centre", "Landscaped gardens", "Jogging track"],
     status: "Planned — details to be confirmed",
-    disclaimer: "UP RERA registration is reported as applied for, with the registration number awaited (source dated 28 November 2026); this has not been independently verified. Project information and proposed amenities are preliminary. Images are illustrative. Verify registration and approvals before making any booking or payment.",
+    disclaimer: "Images are illustrative. Project details and RERA registration are subject to confirmation.",
   },
   {
     "slug": "the-arista-luxe",

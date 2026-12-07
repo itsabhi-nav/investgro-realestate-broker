@@ -34,11 +34,12 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
   const d = getLanding((await params).slug);
   if (!d) notFound();
   const { l, c } = d;
+  const isPrestige150 = l.slug === "prestige-sector-150";
   const q = encodeURIComponent(`${l.name}, ${l.locality}, ${l.city}`);
   const photo = (i: number) => pic(l.photos[Math.min(i, l.photos.length - 1)]);
   const [p2, p3, p4] = [photo(1), photo(2), photo(3)];
   const stats: [string, string][] = [
-    [String(l.amenities.length), l.disclaimer ? "Proposed amenities" : "Amenities"], [l.type, "Property type"], [l.city, "City"], [l.builder, "Developer"], [l.possession ?? "On request", "Possession"],
+    ...(isPrestige150 ? [["Sector 150", "Location"] as [string, string], ["Noida", "City"] as [string, string], ["Prestige Group", "Developer"] as [string, string], ["On request", "Price & plans"] as [string, string]] : [[String(l.amenities.length), l.disclaimer ? "Proposed amenities" : "Amenities"] as [string, string], [l.type, "Property type"] as [string, string], [l.city, "City"] as [string, string], [l.builder, "Developer"] as [string, string], [l.possession ?? "On request", "Possession"] as [string, string]]),
     ...(l.units ? [[String(l.units), "Units"] as [string, string]] : []), ...(l.towers ? [[String(l.towers), "Towers"] as [string, string]] : []), ...(l.floors ? [[String(l.floors), "Floors"] as [string, string]] : []), ...(l.acres ? [[String(l.acres), "Acres"] as [string, string]] : []),
   ].slice(0, 5) as [string, string][];
   const priceText = l.price == null ? "On request" : l.priceMax ? `${fmtPrice(l.price)} to ${fmtPrice(l.priceMax)}` : fmtPrice(l.price);
@@ -62,7 +63,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
 
       {/* STATS */}
       <section aria-label="At a glance" className="border-b border-white/10 bg-[#0b0b0b] text-white">
-        <dl className={`${wrap} grid grid-cols-2 md:grid-cols-5`}>
+        <dl className={`${wrap} grid grid-cols-2 ${isPrestige150 ? "md:grid-cols-4" : "md:grid-cols-5"}`}>
           {stats.map(([v, k], i) => (
             <div key={k} className={`px-1 py-6 md:px-6 md:py-9 ${i === stats.length - 1 && stats.length % 2 === 1 ? "col-span-2 md:col-span-1" : ""} ${i > 0 ? "md:border-l md:border-white/12" : ""} ${i % 2 === 1 ? "border-l border-white/12 pl-5 md:pl-6" : ""} ${i > 1 ? "border-t border-white/12 md:border-t-0" : ""}`}>
               <dd className="font-cond text-[clamp(1.7rem,3.4vw,2.9rem)] font-medium uppercase leading-none">{v}</dd>
@@ -75,10 +76,10 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       {/* DESTINATION */}
       <section id="destination" className="scroll-mt-20 bg-white py-14 text-[#0b0b0b] md:py-28"><div className={`${wrap} grid items-center gap-9 lg:grid-cols-[1.05fr_1fr] lg:gap-20`}>
         <div>
-          <p className={`${kicker} text-[#8a7340]`}>More than a home. A destination.</p>
-          <h2 className={h2}>A new address in {l.locality}.</h2>
+          <p className={`${kicker} text-[#8a7340]`}>{isPrestige150 ? "Discover the project" : "More than a home. A destination."}</p>
+          <h2 className={h2}>{isPrestige150 ? "A new address in Sector 150, Noida." : `A new address in ${l.locality}.`}</h2>
           <p className="mt-6 max-w-lg text-[16px] leading-relaxed text-[#3a3833] md:text-[18px]">{c.sub}</p>
-          <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-[#3a3833]">Prices, plans and approvals are shared directly by our advisors, so you see the whole picture before you decide.</p>
+          <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-[#3a3833]">{isPrestige150 ? "Speak with our team for the latest information on pricing, floor plans, availability and approvals." : "Prices, plans and approvals are shared directly by our advisors, so you see the whole picture before you decide."}</p>
           <ul className="mt-7 flex flex-wrap gap-2">{["Location", "Developer", "Lifestyle"].map((t) => <li key={t} className="border border-[#0b0b0b] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em]">{t}</li>)}</ul>
           <PreviewButton from="destination" variant="dark" className="mt-8 w-full sm:w-auto">Get price and floor plans</PreviewButton>
         </div>
@@ -88,7 +89,8 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       {/* GALLERY */}
       <section aria-label="Gallery" className="bg-[#0b0b0b] py-14 text-white md:py-28"><div className={wrap}>
         <p className={`${kicker} text-white/60`}>The project</p>
-        <h2 className={`${h2} mb-8 md:mb-12`}>See {l.name}</h2>
+        <h2 className={`${h2} mb-4`}>Explore {l.name}</h2>
+        {isPrestige150 && <p className="mb-6 text-sm text-white/65">Illustrative images</p>}
         <Gallery keys={l.photos} plain />
       </div></section>
 
@@ -127,7 +129,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
         <div>
           <p className={`${kicker} text-white/60`}>Location</p>
           <h2 className={h2}>Right where the city happens.</h2>
-          <p className="mt-6 max-w-md text-[16px] leading-relaxed text-white/75">{l.name} sits in {l.locality}, {l.city}. Ask our advisor for the full list of schools, hospitals, offices and transit nearby.</p>
+          <p className="mt-6 max-w-md text-[16px] leading-relaxed text-white/75">{isPrestige150 ? "Explore Sector 150, Noida, near the Noida–Greater Noida Expressway. Contact our team for the exact project location and current connectivity details." : `${l.name} sits in ${l.locality}, ${l.city}. Ask our advisor for the full list of schools, hospitals, offices and transit nearby.`}</p>
           <p className="mt-4 font-cond text-2xl font-medium uppercase tracking-wide">{l.locality}, {l.city}</p>
           {l.nearby?.length ? <div className="mt-6"><Nearby items={l.nearby} /></div> : null}
           <PreviewButton from="location" variant="line" className="mt-8 w-full sm:w-auto">Get connectivity details</PreviewButton>
