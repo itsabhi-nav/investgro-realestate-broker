@@ -52,7 +52,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       <LpNav property={l.name} />
 
       {/* HERO */}
-      <LpHero name={l.name} city={l.city} locality={l.locality} builder={l.builder} keys={l.photos} label={l.featured ? "Featured residence" : l.type}>
+      <LpHero name={l.name} city={l.city} locality={l.locality} builder={l.builder} keys={isPrestige150 ? [] : l.photos} label={l.featured ? "Featured residence" : l.type}>
         <div className="border border-white/15 bg-black/55 p-7 backdrop-blur-xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Free, no obligation</p>
           <h2 className="mt-2 font-cond text-[1.9rem] font-medium uppercase leading-none">Get price and floor plans</h2>
@@ -87,12 +87,12 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       </div></section>
 
       {/* GALLERY */}
-      <section aria-label="Gallery" className="bg-[#0b0b0b] py-14 text-white md:py-28"><div className={wrap}>
+      {!isPrestige150 && <section aria-label="Gallery" className="bg-[#0b0b0b] py-14 text-white md:py-28"><div className={wrap}>
         <p className={`${kicker} text-white/60`}>The project</p>
         <h2 className={`${h2} mb-4`}>Explore {l.name}</h2>
         {isPrestige150 && <p className="mb-6 text-sm text-white/65">Illustrative images</p>}
         <Gallery keys={l.photos} plain />
-      </div></section>
+      </div></section>}
 
       {/* Mobile enquiry form, right after the visitor has seen the project */}
       <section aria-label="Get price and floor plans" className="bg-[#f4f3ef] py-10 text-[#0b0b0b] lg:hidden"><div className={wrap}>
@@ -103,8 +103,8 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       </div></section>
 
       {/* AMENITIES */}
-      <section className="bg-[#f4f3ef] py-14 text-[#0b0b0b] md:py-28"><div className={`${wrap} grid gap-9 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
-        <div className="relative hidden aspect-[4/5] overflow-hidden bg-[#e8e6e0] lg:block"><Image src={p3.src} alt={p3.alt} fill sizes="40vw" placeholder="blur" blurDataURL={p3.blur} className="object-cover" /></div>
+      <section className="bg-[#f4f3ef] py-14 text-[#0b0b0b] md:py-28"><div className={`${wrap} grid gap-9 ${isPrestige150 ? "max-w-[900px]" : "lg:grid-cols-[0.8fr_1.2fr] lg:gap-20"}`}>
+        {!isPrestige150 && <div className="relative hidden aspect-[4/5] overflow-hidden bg-[#e8e6e0] lg:block"><Image src={p3.src} alt={p3.alt} fill sizes="40vw" placeholder="blur" blurDataURL={p3.blur} className="object-cover" /></div>}
         <div>
           <p className={`${kicker} text-[#8a7340]`}>Life on site</p>
           <h2 className={h2}>{l.disclaimer ? "Proposed amenities" : "Comfort beyond the front door"}</h2>
