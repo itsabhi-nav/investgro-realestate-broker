@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title,
     description: d.c.sub,
-    robots: { index: false, follow: false },
+    robots: d.l.slug === "prestige-sector-150" ? { index: true, follow: true } : { index: false, follow: false },
+    ...(d.l.slug === "prestige-sector-150" ? { alternates: { canonical: `/lp/${d.l.slug}` } } : {}),
     openGraph: { title, description: d.c.sub, url: `/lp/${d.l.slug}`, type: "website", images: [{ url: photo.src, width: photo.w, height: photo.h, alt: photo.alt }] },
     twitter: { card: "summary_large_image", title, description: d.c.sub, images: [photo.src] },
   };
