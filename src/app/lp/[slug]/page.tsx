@@ -38,7 +38,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
   const photo = (i: number) => pic(l.photos[Math.min(i, l.photos.length - 1)]);
   const [p2, p3, p4] = [photo(1), photo(2), photo(3)];
   const stats: [string, string][] = [
-    [String(l.amenities.length), "Amenities"], [l.type, "Property type"], [l.city, "City"], [l.builder, "Developer"], [l.possession ?? "On request", "Possession"],
+    [String(l.amenities.length), l.disclaimer ? "Proposed amenities" : "Amenities"], [l.type, "Property type"], [l.city, "City"], [l.builder, "Developer"], [l.possession ?? "On request", "Possession"],
     ...(l.units ? [[String(l.units), "Units"] as [string, string]] : []), ...(l.towers ? [[String(l.towers), "Towers"] as [string, string]] : []), ...(l.floors ? [[String(l.floors), "Floors"] as [string, string]] : []), ...(l.acres ? [[String(l.acres), "Acres"] as [string, string]] : []),
   ].slice(0, 5) as [string, string][];
   const priceText = l.price == null ? "On request" : l.priceMax ? `${fmtPrice(l.price)} to ${fmtPrice(l.priceMax)}` : fmtPrice(l.price);
@@ -58,6 +58,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
           <div className="mt-5 bg-white p-5 text-[#0b0b0b]"><PreviewForm property={l.name} compact /></div>
         </div>
       </LpHero>
+      {l.disclaimer && <p className="bg-[#f4f3ef] px-5 py-4 text-center text-sm leading-relaxed text-[#3a3833]">{l.disclaimer}</p>}
 
       {/* STATS */}
       <section aria-label="At a glance" className="border-b border-white/10 bg-[#0b0b0b] text-white">
@@ -104,8 +105,8 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
         <div className="relative hidden aspect-[4/5] overflow-hidden bg-[#e8e6e0] lg:block"><Image src={p3.src} alt={p3.alt} fill sizes="40vw" placeholder="blur" blurDataURL={p3.blur} className="object-cover" /></div>
         <div>
           <p className={`${kicker} text-[#8a7340]`}>Life on site</p>
-          <h2 className={h2}>Comfort beyond the front door</h2>
-          <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-[#3a3833]">Everyday amenities designed for the way families actually live.</p>
+          <h2 className={h2}>{l.disclaimer ? "Proposed amenities" : "Comfort beyond the front door"}</h2>
+          <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-[#3a3833]">{l.disclaimer ? "Facilities are indicative and subject to confirmation." : "Everyday amenities designed for the way families actually live."}</p>
           <ol className="mt-8 grid border-t border-[#0b0b0b] sm:grid-cols-2 sm:gap-x-10">{l.amenities.map((a, i) => <li key={a} className="flex items-baseline gap-4 border-b border-[#cfccc4] py-3.5 text-[16px] font-medium"><span className="font-cond text-[1.1rem] text-[#8a7340]">{String(i + 1).padStart(2, "0")}</span>{a}</li>)}</ol>
         </div>
       </div></section>

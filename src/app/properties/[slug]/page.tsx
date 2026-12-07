@@ -78,6 +78,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
           <DetailActions slug={l.slug} name={l.name} />
         </div>
         <p className="-mt-1 mb-4 flex items-start gap-2 text-[15px] text-ink-2 md:hidden"><MapPin className="mt-0.5 size-[18px] shrink-0 text-bronze" /><span>{l.locality}, {l.city}. By {l.builder}</span></p>
+        {l.disclaimer && <p className="mb-4 rounded-[10px] bg-sand p-4 text-sm leading-relaxed text-ink-2">{l.disclaimer}</p>}
         <KeyFacts l={l} />
         <Gallery keys={l.photos} />
       </section>
@@ -98,7 +99,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
 
         <div className="grid min-w-0 gap-12 md:gap-16 lg:col-start-1 lg:row-start-2">
           <Reveal><section id="plans" className="scroll-mt-32"><H2>Floor plans and pricing</H2><FloorPlans l={l} /></section></Reveal>
-          <Reveal><section id="amenities" className="scroll-mt-32"><H2>Amenities</H2>
+          <Reveal><section id="amenities" className="scroll-mt-32"><H2>{l.disclaimer ? "Proposed amenities" : "Amenities"}</H2>
             <ul className="grid grid-cols-2 overflow-hidden rounded-[16px] border border-line bg-white sm:grid-cols-3 lg:grid-cols-5">{l.amenities.map((a) => { const I = AMENITY_ICON[a] ?? Building; return <li key={a} className="-mb-px -mr-px flex flex-col items-start gap-3 border-b border-r border-line p-4 text-[14px] font-semibold md:p-5"><IconBadge icon={I} size="sm" />{a}</li>; })}</ul></section></Reveal>
           <Reveal><ConsultStrip title={`See ${l.name} in person`} text="Pick a day and we will arrange the visit and answer your questions on site." /></Reveal>
           <Reveal><section id="location" className="scroll-mt-32"><H2>Location and connectivity</H2>
