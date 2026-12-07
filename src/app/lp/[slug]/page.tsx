@@ -54,7 +54,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       <LpNav property={l.name} />
 
       {/* HERO */}
-      <LpHero name={l.name} city={l.city} locality={l.locality} builder={l.builder} keys={isPrestige150 ? [] : l.photos} label={l.featured ? "Featured residence" : l.type}>
+      <LpHero name={l.name} city={l.city} locality={l.locality} builder={l.builder} keys={isPrestige150 ? l.photos.filter((key) => key !== "prestige-sector-150-2") : l.photos} label={l.featured ? "Featured residence" : l.type}>
         <div className="border border-white/15 bg-black/55 p-7 backdrop-blur-xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Free, no obligation</p>
           <h2 className="mt-2 font-cond text-[1.9rem] font-medium uppercase leading-none">Get price and floor plans</h2>
