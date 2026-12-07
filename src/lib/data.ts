@@ -1,9 +1,9 @@
 
 export const SITE = {
   name: "Investgro",
-  email: "hello@investgro.example",
-  phone: "+91 00000 00000",
-  whatsapp: "910000000000",
+  email: "Investgro.in@gmail.com",
+  phone: "+91 93551 59441",
+  whatsapp: "919355159441",
   address: "Your office address, City, State, PIN",
   hours: "Monday to Saturday, 10:00 to 19:00",
 };

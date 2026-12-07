@@ -20,6 +20,5 @@ const schema = z.object({
 export async function POST(req: Request) {
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ ok: false, errors: parsed.error.flatten().fieldErrors }, { status: 400 });
-  console.log("[enquiry]", parsed.data);
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: false, error: "Enquiries are temporarily unavailable. Please call or contact us on WhatsApp." }, { status: 503 });
 }

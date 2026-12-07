@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "@/components/ui/icons";
+import { Mail, MessageCircle, Phone } from "@/components/ui/icons";
 import { SITE } from "@/lib/data";
 import { ContactTabs } from "@/components/site/contact-tabs";
 import { IconBadge } from "@/components/ui/icon-badge";
@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Contact", description: "Send an enqu
 export default async function Contact({ searchParams }: { searchParams: Promise<{ property?: string }> }) {
   const { property } = await searchParams;
   const tel = SITE.phone.replace(/\s/g, "");
-  const rows = [[Phone, "Phone", SITE.phone, `tel:${tel}`], [Mail, "Email", SITE.email, `mailto:${SITE.email}`], [MessageCircle, "WhatsApp", "Message us", `https://wa.me/${SITE.whatsapp}`], [MapPin, "Office", SITE.address, ""], [Clock, "Hours", SITE.hours, ""]] as const;
+  const rows = [[Phone, "Phone", SITE.phone, `tel:${tel}`], [Mail, "Email", SITE.email, `mailto:${SITE.email}`], [MessageCircle, "WhatsApp", "Message us", `https://wa.me/${SITE.whatsapp}`]] as const;
   return (
     <>
       <PageHero title="Talk to an advisor" text="Send an enquiry, or pick a time to visit or call." photo="the-arista-luxe-1" crumb="Contact" />

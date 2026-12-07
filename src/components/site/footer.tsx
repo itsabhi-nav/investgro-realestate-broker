@@ -3,7 +3,7 @@ import { CITIES, SITE } from "@/lib/data";
 import { Logo } from "./logo";
 
 const col = "grid content-start gap-0.5 text-[15px] [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center [&_a]:text-ivory/90 [&_a:hover]:text-bronze-2";
-const legal = [["/privacy", "Privacy Policy"], ["/terms", "Terms of Use"], ["/cookies", "Cookie Policy"]] as const;
+const legal = [["/privacy-policy", "Privacy Policy"], ["/terms", "Terms of Use"], ["/cookies", "Cookie Policy"]] as const;
 
 export function Footer() {
   const tel = SITE.phone.replace(/\s/g, "");
@@ -20,7 +20,7 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-1"><h2 className="mb-2 text-[13px] font-semibold text-ivory/55">Contact</h2><div className={col}><a href={`tel:${tel}`}>{SITE.phone}</a><a href={`mailto:${SITE.email}`}>{SITE.email}</a><a href={`https://wa.me/${SITE.whatsapp}`} rel="noopener">WhatsApp</a><Link href="/contact#visit">Book a site visit</Link></div></div>
         </div>
         <div className="flex flex-col items-center gap-3 border-t border-white/10 py-5 text-center text-[13px] text-ivory/60 md:flex-row md:justify-between md:text-left">
-          <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Investgro Realty. All rights reserved.</p>
           <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 md:gap-x-0">
             {legal.map(([h, t], i) => <li key={h} className="flex items-center">{i > 0 && <span aria-hidden className="mx-2.5 hidden h-3 w-px bg-white/25 md:block" />}<Link href={h} className="inline-flex min-h-8 items-center hover:text-ivory">{t}</Link></li>)}
           </ul>

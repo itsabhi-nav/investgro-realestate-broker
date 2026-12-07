@@ -3,9 +3,9 @@ import Image from "next/image";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
-import { ArrowUp, CalendarCheck, Check, IndianRupee, MessageCircle, Phone, X } from "@/components/ui/icons";
+import { ArrowUp, CalendarCheck, IndianRupee, MessageCircle, Phone, X } from "@/components/ui/icons";
 import { pic, SITE, type PhotoKey } from "@/lib/data";
-import { telHref, track, waForProperty } from "@/lib/contact";
+import { enquiryWhatsAppLink, telHref, track, waForProperty } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 /* ---------- preview request (the one conversion action on the page) ---------- */
@@ -21,11 +21,9 @@ const COPY = {
   visit: { kicker: "Free, no obligation", title: "Book a free site visit", button: "Book My Site Visit", thanks: "We will call you to confirm the day and time of your visit." },
 } as const;
 
-export function PreviewForm({ property, kind = "price", compact, onDone }: { property: string; kind?: LpKind; compact?: boolean; onDone?: () => void }) {
+export function PreviewForm({ property, kind = "price", compact }: { property: string; kind?: LpKind; compact?: boolean }) {
   const [v, setV] = useState({ name: "", phone: "", purpose: "", date: "", time: "11:00" });
   const [err, setErr] = useState<{ name?: string; phone?: string; date?: string; form?: string }>({});
-  const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState<string | null>(null);
   const today = new Date().toISOString().slice(0, 10);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,21 +32,10 @@ export function PreviewForm({ property, kind = "price", compact, onDone }: { pro
     if (!/^[6-9]\d{9}$/.test(v.phone)) er.phone = "Enter a valid 10 digit mobile number";
     if (kind === "visit" && !v.date) er.date = "Pick a day";
     setErr(er); if (er.name || er.phone || er.date) return;
-    setBusy(true);
-    const body = { name: v.name.trim(), phone: v.phone, purpose: v.purpose, property, kind, source: location.pathname + location.search, ...(kind === "visit" ? { date: v.date, time: v.time, mode: "Site visit" } : {}) };
-    const r = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
-    setBusy(false);
-    if (!r?.ok) { setErr({ form: "Could not send. Please try again." }); return; }
-    track("lead_submit", { kind, property, from: "lp" }); setDone(v.name.trim().split(" ")[0]); onDone?.();
+    const url = enquiryWhatsAppLink({ Request: kind === "visit" ? "Site visit" : "Price and floor plans", Name: v.name, Phone: v.phone, Property: property, "Buying for": kind === "price" ? v.purpose : undefined, "Preferred date": kind === "visit" ? v.date : undefined, "Preferred time": kind === "visit" ? v.time : undefined, Page: location.pathname });
+    track("whatsapp_enquiry", { kind, property, from: "lp" });
+    window.location.assign(url);
   };
-  if (done) return (
-    <div role="status" className="grid gap-3 bg-[#0b0b0b] p-6 text-white">
-      <span className="grid size-10 place-items-center border border-white/40"><Check className="size-5" /></span>
-      <p className="font-cond text-3xl font-medium uppercase leading-none">Thank you, {done}</p>
-      <p className="text-[15px] text-white/75">{COPY[kind].thanks}</p>
-      <a href={waForProperty(property)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "lp_success" })} className="mt-1 inline-flex h-11 items-center justify-center gap-2 bg-white text-[13px] font-semibold uppercase tracking-[0.12em] text-[#0b0b0b]"><MessageCircle className="size-[18px]" />Get a faster reply on WhatsApp</a>
-    </div>
-  );
   return (
     <form onSubmit={submit} noValidate className={cn("grid", compact ? "gap-3.5" : "gap-4")}>
       <label><span className={label}>Full name</span><input autoComplete="name" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} aria-invalid={!!err.name} className={field} />{err.name && <span role="alert" className="mt-1 block text-[13px] text-red-700">{err.name}</span>}</label>
@@ -62,8 +49,8 @@ export function PreviewForm({ property, kind = "price", compact, onDone }: { pro
         <label><span className={label}>I am looking for</span><select value={v.purpose} onChange={(e) => setV({ ...v, purpose: e.target.value })} className={cn(field, "appearance-none")}><option value="">Select</option><option>Self use</option><option>Investment</option><option>Second home</option><option>Just exploring</option></select></label>
       )}
       {err.form && <p role="alert" className="text-[13px] text-red-700">{err.form}</p>}
-      <button type="submit" disabled={busy} className="h-[52px] bg-[#0b0b0b] text-[13px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2a2926] disabled:opacity-60">{busy ? "Sending…" : COPY[kind].button}</button>
-      <p className="text-[12px] leading-relaxed text-[#6d6a63]">An advisor will call you in working hours. Your details are used only for this request.</p>
+      <button type="submit" className="h-[52px] bg-[#0b0b0b] text-[13px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#2a2926]">Continue to WhatsApp</button>
+      <p className="text-[12px] leading-relaxed text-[#6d6a63]">This opens WhatsApp with your details. Please send the message there to complete your enquiry.</p>
     </form>
   );
 }

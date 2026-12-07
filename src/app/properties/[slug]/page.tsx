@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Baby, Building, Car, Dumbbell, Footprints, Gamepad2, MapPin, ShieldCheck, Trees, Waves, Zap, type IconType } from "@/components/ui/icons";
-import { LISTINGS, fmtPrice, getListing, pic } from "@/lib/data";
+import { LISTINGS, getListing, pic } from "@/lib/data";
 import { Gallery } from "@/components/property/gallery";
 import { SubNav } from "@/components/property/subnav";
 import { EnquirySidebar } from "@/components/property/aside";
@@ -22,6 +22,7 @@ import { Reveal } from "@/components/site/reveal";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/data";
+import { siteUrl } from "@/lib/site-url";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return LISTINGS.map((l) => ({ slug: l.slug })); }
@@ -47,7 +48,6 @@ const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mb-5 
 export default async function PropertyPage({ params }: { params: Promise<{ slug: string }> }) {
   const l = getListing((await params).slug);
   if (!l) notFound();
-  const price = fmtPrice(l.price);
   const rest = LISTINGS.filter((x) => x.slug !== l.slug).sort((a, b) => Number(b.city === l.city) - Number(a.city === l.city) || Number(b.builder === l.builder) - Number(a.builder === l.builder)).slice(0, 3);
   const sameBuilder = LISTINGS.filter((x) => x.builder === l.builder && x.slug !== l.slug);
   const q = encodeURIComponent(`${l.name}, ${l.locality}, ${l.city}`);
@@ -57,11 +57,13 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
     ["What should I verify before booking?", "Ask for the RERA registration number, title documents, approvals and the draft agreement. Our advisors can walk you through them."],
     ["Can you help with the home loan?", "Yes. We can introduce you to banks and help you compare offers. Use the loan calculator on this page to plan your instalment."],
   ] as const;
-  const ld = { "@context": "https://schema.org", "@type": "Residence", name: l.name, description: l.blurb, image: pic(l.photos[0]).src, address: { "@type": "PostalAddress", addressLocality: `${l.locality}, ${l.city}`, addressCountry: "IN" } };
+  const ld = { "@context": "https://schema.org", "@type": "Residence", name: l.name, description: l.blurb, url: siteUrl(`/properties/${l.slug}`), image: siteUrl(pic(l.photos[0]).src), address: { "@type": "PostalAddress", addressLocality: `${l.locality}, ${l.city}`, addressCountry: "IN" } };
+  const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ name: "Home", item: siteUrl("/") }, { name: "Properties", item: siteUrl("/properties") }, { name: l.name, item: siteUrl(`/properties/${l.slug}`) }].map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })) };
   const wrap = "mx-auto max-w-[1440px] px-5 md:px-8 lg:px-12";
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
       <TrackView slug={l.slug} />
 
       <section className={cn(wrap, "pt-4 md:pt-10")}>
