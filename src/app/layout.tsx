@@ -24,7 +24,7 @@ const cond = Barlow_Condensed({ subsets: ["latin"], weight: ["400", "500", "600"
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
   title: { default: `${SITE.name} | Homes from India’s leading developers`, template: `%s | ${SITE.name}` },
-  description: "Explore 20 residences across Noida, Greater Noida, Ghaziabad, Yamuna Expressway and Mohali.",
+  description: "Explore residential projects in Noida, Greater Noida, Ghaziabad, Yamuna Expressway and Mohali. Compare homes and enquire about visits.",
   applicationName: SITE.name,
   keywords: ["real estate", "premium homes", "apartments", "Noida", "Greater Noida", "Ghaziabad", "Yamuna Expressway", "Mohali"],
   openGraph: {

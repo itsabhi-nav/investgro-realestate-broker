@@ -1,5 +1,3 @@
-// Demo catalogue sourced from the locally provided Nestory image inventory and Nestory project detail facts.
-// Verify pricing, possession and approvals before a real client publication.
 
 export const SITE = {
   name: "Investgro",
@@ -18,7 +16,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "The Arista Luxe residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "the-arista-luxe"
   },
@@ -27,7 +25,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "The Arista Luxe residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "the-arista-luxe"
   },
@@ -36,7 +34,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "The Arista Luxe residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "the-arista-luxe"
   },
@@ -45,7 +43,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "The Arista Luxe residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "the-arista-luxe"
   },
@@ -54,7 +52,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Paras Tierea residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "paras-tierea"
   },
@@ -63,7 +61,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Paras Tierea residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "paras-tierea"
   },
@@ -72,7 +70,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Paras Tierea residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "paras-tierea"
   },
@@ -81,7 +79,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Paras Tierea residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "paras-tierea"
   },
@@ -90,7 +88,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Starlit residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-starlit"
   },
@@ -99,7 +97,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Starlit residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-starlit"
   },
@@ -108,7 +106,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Starlit residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-starlit"
   },
@@ -117,7 +115,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Starlit residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-starlit"
   },
@@ -126,7 +124,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Gaur Sportswood residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "gaur-sports-wood"
   },
@@ -135,7 +133,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Gaur Sportswood residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "gaur-sports-wood"
   },
@@ -144,7 +142,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Gaur Sportswood residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "gaur-sports-wood"
   },
@@ -153,7 +151,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Gaur Sportswood residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "gaur-sports-wood"
   },
@@ -162,7 +160,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ajnara Ambrosia residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ajnara-ambrosia"
   },
@@ -171,7 +169,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ajnara Ambrosia residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ajnara-ambrosia"
   },
@@ -180,7 +178,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ajnara Ambrosia residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ajnara-ambrosia"
   },
@@ -189,7 +187,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ajnara Ambrosia residential project in Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ajnara-ambrosia"
   },
@@ -198,7 +196,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Express Park View 2 residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "nimbus-express-park-view-2"
   },
@@ -207,7 +205,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Express Park View 2 residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "nimbus-express-park-view-2"
   },
@@ -216,7 +214,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Express Park View 2 residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "nimbus-express-park-view-2"
   },
@@ -225,7 +223,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Express Park View 2 residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "nimbus-express-park-view-2"
   },
@@ -234,7 +232,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ajnara Le Garden residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ajnara-le-garden"
   },
@@ -243,7 +241,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ajnara Le Garden residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ajnara-le-garden"
   },
@@ -252,7 +250,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ajnara Le Garden residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ajnara-le-garden"
   },
@@ -261,7 +259,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ajnara Le Garden residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ajnara-le-garden"
   },
@@ -270,7 +268,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Arihant Ambar residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "arihant-ambar"
   },
@@ -279,7 +277,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Arihant Ambar residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "arihant-ambar"
   },
@@ -288,7 +286,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Arihant Ambar residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "arihant-ambar"
   },
@@ -297,7 +295,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Arihant Ambar residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "arihant-ambar"
   },
@@ -306,7 +304,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Panchsheel Greens residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "panchsheel-greens"
   },
@@ -315,7 +313,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Panchsheel Greens residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "panchsheel-greens"
   },
@@ -324,7 +322,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Panchsheel Greens residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "panchsheel-greens"
   },
@@ -333,7 +331,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Panchsheel Greens residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "panchsheel-greens"
   },
@@ -342,7 +340,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Gaur Aspire Centurian Park residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "gaur-aspire-centurian-park"
   },
@@ -351,7 +349,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Gaur Aspire Centurian Park residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "gaur-aspire-centurian-park"
   },
@@ -360,7 +358,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Gaur Aspire Centurian Park residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "gaur-aspire-centurian-park"
   },
@@ -369,7 +367,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Gaur Aspire Centurian Park residential project in Greater Noida West",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "gaur-aspire-centurian-park"
   },
@@ -378,7 +376,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Eldeco 7 Peaks Residences residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "eldeco-7-peaks-residences"
   },
@@ -387,7 +385,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Eldeco 7 Peaks Residences residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "eldeco-7-peaks-residences"
   },
@@ -396,7 +394,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Eldeco 7 Peaks Residences residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "eldeco-7-peaks-residences"
   },
@@ -405,7 +403,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Eldeco 7 Peaks Residences residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "eldeco-7-peaks-residences"
   },
@@ -414,7 +412,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Renox Thrive residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "renox-thrive"
   },
@@ -423,7 +421,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Renox Thrive residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "renox-thrive"
   },
@@ -432,7 +430,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Renox Thrive residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "renox-thrive"
   },
@@ -441,7 +439,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Renox Thrive residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "renox-thrive"
   },
@@ -450,7 +448,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Irish Platinum residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "irish-platinum"
   },
@@ -459,7 +457,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Irish Platinum residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "irish-platinum"
   },
@@ -468,7 +466,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Irish Platinum residential project in Greater Noida",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "irish-platinum"
   },
@@ -477,7 +475,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Apex Quebec residential project in Ghaziabad",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "apex-quebec"
   },
@@ -486,7 +484,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Apex Quebec residential project in Ghaziabad",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "apex-quebec"
   },
@@ -495,7 +493,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Apex Quebec residential project in Ghaziabad",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "apex-quebec"
   },
@@ -504,7 +502,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ramprastha Attalika residential project in Ghaziabad",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ramprastha-attalika"
   },
@@ -513,7 +511,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ramprastha Attalika residential project in Ghaziabad",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ramprastha-attalika"
   },
@@ -522,7 +520,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ramprastha Attalika residential project in Ghaziabad",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ramprastha-attalika"
   },
@@ -531,7 +529,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "ATS Advantage residential project in Ghaziabad",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ats-advantage"
   },
@@ -540,7 +538,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "ATS Advantage residential project in Ghaziabad",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ats-advantage"
   },
@@ -549,7 +547,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Verde residential project in Yamuna Expressway",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-verde"
   },
@@ -558,7 +556,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Verde residential project in Yamuna Expressway",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-verde"
   },
@@ -567,7 +565,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Verde residential project in Yamuna Expressway",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-verde"
   },
@@ -576,7 +574,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Verde residential project in Yamuna Expressway",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-verde"
   },
@@ -585,7 +583,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Terra residential project in Yamuna Expressway",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-terra"
   },
@@ -594,7 +592,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Terra residential project in Yamuna Expressway",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-terra"
   },
@@ -603,7 +601,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Terra residential project in Yamuna Expressway",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-terra"
   },
@@ -612,7 +610,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Ace Terra residential project in Yamuna Expressway",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "ace-terra"
   },
@@ -621,7 +619,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Horizon Belmond residential project in Mohali",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "horizon-belmond"
   },
@@ -630,7 +628,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Horizon Belmond residential project in Mohali",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "horizon-belmond"
   },
@@ -639,7 +637,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "Horizon Belmond residential project in Mohali",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "horizon-belmond"
   },
@@ -648,7 +646,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "The Medallion Aurum residential project in Mohali",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "the-medallion-aurum"
   },
@@ -657,7 +655,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "The Medallion Aurum residential project in Mohali",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "the-medallion-aurum"
   },
@@ -666,7 +664,7 @@ export const PH = {
     "w": 1600,
     "h": 1000,
     "alt": "The Medallion Aurum residential project in Mohali",
-    "by": "Investgro demo catalogue",
+    "by": "Investgro catalogue",
     "lic": "Licensed/source-provided project image",
     "page": "the-medallion-aurum"
   }

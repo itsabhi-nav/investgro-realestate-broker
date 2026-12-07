@@ -12,10 +12,10 @@ export function ContactDock() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
+  const lead = useLead();
   useEffect(() => { const f = () => setShown(window.scrollY > 360); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   if (/^\/properties\/.+/.test(path)) return null; // property pages already show the contact card
   if (!shown && !open) return null;
-  const lead = useLead();
   const item = "flex h-12 items-center gap-3 rounded-[12px] bg-white px-4 text-sm font-semibold text-ink card-shadow-lg transition-colors hover:bg-sand";
   return (
     <div className="fixed bottom-6 right-6 z-[250] hidden flex-col items-end gap-3 md:flex">

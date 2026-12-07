@@ -55,7 +55,7 @@ public/images/         Photographs
 
 1. **Brand and contact details.** `SITE` at the top of `src/lib/data.ts`: name, phone, WhatsApp number (country code first, digits only), email, address, hours. Every page reads from it.
 2. **Properties.** `LISTINGS` in `src/lib/data.ts`. Each property can also carry optional fields (`price`, `priceMax`, `bhk`, `possession`, `rera`, `status`, `units`, `towers`, `floors`, `acres`, `floorPlans`, `nearby`, `developerAbout`). Anything you fill in shows up automatically; anything you leave out shows "On request" or is hidden. Nothing is made up.
-3. **Photos.** Put files in `public/images/`, register them in `PH` in `src/lib/data.ts`, then run `npm run blur`. The photos included are demo images from Wikimedia Commons (various Creative Commons licences). Replace them with your own before going live.
+3. **Photos.** Put files in `public/images/`, register them in `PH` in `src/lib/data.ts`, then run `npm run blur`. Confirm usage rights and attribution for each included photo before publication.
 4. **Receiving enquiries.** Forms post to `src/app/api/enquiry/route.ts`, which currently only logs the request to the server console. Add your email, CRM or database call where the `console.log` is. Each lead includes the page and ad parameters (`source`), so you can see which campaign sent it.
 5. **Legal pages.** `/privacy`, `/terms` and `/cookies` contain starter text. Have them reviewed.
 6. **Analytics.** Call, WhatsApp and form events are pushed to `window.dataLayer` (Google Tag Manager style). Add your GTM or pixel snippet to `src/app/layout.tsx` to start receiving them.

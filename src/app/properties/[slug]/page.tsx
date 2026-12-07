@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "article", images: [{ url: photo.src, width: photo.w, height: photo.h, alt: photo.alt }] },
+    openGraph: { title, description, url, type: "website", images: [{ url: photo.src, width: photo.w, height: photo.h, alt: photo.alt }] },
     twitter: { card: "summary_large_image", title, description, images: [photo.src] },
   };
 }
@@ -57,11 +57,11 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
     ["What should I verify before booking?", "Ask for the RERA registration number, title documents, approvals and the draft agreement. Our advisors can walk you through them."],
     ["Can you help with the home loan?", "Yes. We can introduce you to banks and help you compare offers. Use the loan calculator on this page to plan your instalment."],
   ] as const;
-  const ld = { "@context": "https://schema.org", "@type": "Residence", name: l.name, description: l.blurb, image: pic(l.photos[0]).src, address: { "@type": "PostalAddress", addressLocality: l.locality, addressRegion: l.city, addressCountry: "IN" }, brand: { "@type": "Organization", name: l.builder } };
+  const ld = { "@context": "https://schema.org", "@type": "Residence", name: l.name, description: l.blurb, image: pic(l.photos[0]).src, address: { "@type": "PostalAddress", addressLocality: `${l.locality}, ${l.city}`, addressCountry: "IN" } };
   const wrap = "mx-auto max-w-[1440px] px-5 md:px-8 lg:px-12";
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <TrackView slug={l.slug} />
 
       <section className={cn(wrap, "pt-4 md:pt-10")}>
