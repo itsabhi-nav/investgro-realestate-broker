@@ -59,7 +59,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
           <div className="mt-5 bg-white p-5 text-[#0b0b0b]"><PreviewForm property={l.name} compact /></div>
         </div>
       </LpHero>
-      {l.disclaimer && <p className="bg-[#f4f3ef] px-5 py-4 text-center text-sm leading-relaxed text-[#3a3833]">{l.disclaimer}</p>}
+      {l.disclaimer && !isPrestige150 && <p className="bg-[#f4f3ef] px-5 py-4 text-center text-sm leading-relaxed text-[#3a3833]">{l.disclaimer}</p>}
 
       {/* STATS */}
       <section aria-label="At a glance" className="border-b border-white/10 bg-[#0b0b0b] text-white">

@@ -78,7 +78,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
           <DetailActions slug={l.slug} name={l.name} />
         </div>
         <p className="-mt-1 mb-4 flex items-start gap-2 text-[15px] text-ink-2 md:hidden"><MapPin className="mt-0.5 size-[18px] shrink-0 text-bronze" /><span>{l.locality}, {l.city}. By {l.builder}</span></p>
-        {l.disclaimer && <p className="mb-4 rounded-[10px] bg-sand p-4 text-sm leading-relaxed text-ink-2">{l.disclaimer}</p>}
+        {l.disclaimer && l.slug !== "prestige-sector-150" && <p className="mb-4 rounded-[10px] bg-sand p-4 text-sm leading-relaxed text-ink-2">{l.disclaimer}</p>}
         <KeyFacts l={l} />
         <Gallery keys={l.photos} />
       </section>
