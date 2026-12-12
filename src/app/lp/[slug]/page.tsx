@@ -191,7 +191,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="grid gap-4 border-t border-white/12 pt-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <p className="max-w-3xl text-[12px] leading-relaxed text-white/55">Prices, images and details are indicative and not an offer. Please verify RERA registration and approvals with the developer before booking. Project and developer names belong to their owners.</p>
-            <p className="text-[12px] text-white/55"><Link className="underline underline-offset-2 hover:text-white" href="/privacy-policy">Privacy</Link>, <Link className="underline underline-offset-2 hover:text-white" href="/terms">Terms</Link>. © {new Date().getFullYear()} Investgro Realty. All rights reserved. Designed and developed by <span className="font-semibold text-white/80">CodeWizard</span></p>
+            <p className="text-[12px] text-white/55"><Link className="underline underline-offset-2 hover:text-white" href="/privacy-policy">Privacy</Link>, <Link className="underline underline-offset-2 hover:text-white" href="/terms">Terms</Link>. © {new Date().getFullYear()} Investgro Realty. All rights reserved.</p>
           </div>
         </div>
       </footer>

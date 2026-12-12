@@ -24,7 +24,6 @@ export function Footer() {
           <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 md:gap-x-0">
             {legal.map(([h, t], i) => <li key={h} className="flex items-center">{i > 0 && <span aria-hidden className="mx-2.5 hidden h-3 w-px bg-white/25 md:block" />}<Link href={h} className="inline-flex min-h-8 items-center hover:text-ivory">{t}</Link></li>)}
           </ul>
-          <p>Designed and developed by <span className="font-semibold text-ivory/85">CodeWizard</span></p>
         </div>
       </div>
     </footer>
