@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { MessageCircle, Phone, PhoneCall, X } from "@/components/ui/icons";
-import { telHref, track, waLink } from "@/lib/contact";
+import { telHrefFor, track, waLinkFor } from "@/lib/contact";
+import { useSite } from "./site-data";
 import { useLead } from "./lead";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,8 @@ export function ContactDock() {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
   const lead = useLead();
+  const site = useSite();
+  const telHref = telHrefFor(site);
   useEffect(() => { const f = () => setShown(window.scrollY > 360); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   if (/^\/properties\/.+/.test(path)) return null; // property pages already show the contact card
   if (!shown && !open) return null;
@@ -22,7 +25,7 @@ export function ContactDock() {
       <AnimatePresence>
         {open && (
           <motion.div initial={{ opacity: 0, y: 12, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.97 }} transition={{ duration: 0.25 }} className="grid gap-2">
-            <a href={waLink()} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "dock" })} className={item}><span className="grid size-8 place-items-center rounded-full bg-[#25D366] text-white"><MessageCircle className="size-4" /></span>Chat on WhatsApp</a>
+            <a href={waLinkFor(site)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "dock" })} className={item}><span className="grid size-8 place-items-center rounded-full bg-[#25D366] text-white"><MessageCircle className="size-4" /></span>Chat on WhatsApp</a>
             <a href={telHref} onClick={() => track("call_click", { from: "dock" })} className={item}><span className="grid size-8 place-items-center rounded-full bg-forest text-bronze-2"><Phone className="size-4" /></span>Call us now</a>
             <button type="button" onClick={() => { setOpen(false); lead.open("callback"); }} className={item}><span className="grid size-8 place-items-center rounded-full bg-bronze-2 text-ink"><PhoneCall className="size-4" /></span>Request a call back</button>
           </motion.div>

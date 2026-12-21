@@ -1,15 +1,17 @@
 "use client";
 import * as Accordion from "@radix-ui/react-accordion";
 import { Plus } from "@/components/ui/icons";
-import { SITE } from "@/lib/data";
+import { useSite } from "@/components/site/site-data";
 
-export const QA: readonly (readonly [string, string])[] = [
-  [`Is there a fee to use ${SITE.name}?`, "Browsing and advice are free. Talk to us for details on how we work with each developer."],
+export function defaultQA(siteName: string): readonly (readonly [string, string])[] { return [
+  [`Is there a fee to use ${siteName}?`, "Browsing and advice are free. Talk to us for details on how we work with each developer."],
   ["Can I visit a project before deciding?", "Yes. Choose a day and time on any property page and we will arrange the visit."],
   ["Which documents should I check?", "Ask for the RERA registration, title documents, approvals and the agreement draft. We can help you review them."],
   ["Can you help with a home loan?", "We can introduce you to banks and help you compare offers. Use the loan calculator to plan your instalment."],
-];
-export function Faq({ items = QA }: { items?: readonly (readonly [string, string])[] }) {
+]; }
+export function Faq({ items: itemsProp }: { items?: readonly (readonly [string, string])[] }) {
+  const site = useSite();
+  const items = itemsProp ?? defaultQA(site.name);
   return (
     <Accordion.Root type="single" collapsible defaultValue="q0" className="grid gap-3">
       {items.map(([q, a], i) => (

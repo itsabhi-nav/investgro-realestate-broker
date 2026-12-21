@@ -3,9 +3,10 @@ import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Building2, MapPin, Search, Briefcase } from "@/components/ui/icons";
-import { BUILDERS, CITIES, LISTINGS } from "@/lib/data";
+import { useSiteData } from "./site-data";
 
 export function CommandPalette() {
+  const { cities: CITIES, builders: BUILDERS, listings: LISTINGS } = useSiteData();
   const [open, setOpen] = useState(false);
   const router = useRouter();
   useEffect(() => {

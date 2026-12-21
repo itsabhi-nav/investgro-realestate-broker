@@ -5,7 +5,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, Expand, X } from "@/components/ui/icons";
-import { pic, type PhotoKey } from "@/lib/data";
+import { pic, type PhotoRef } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 type P = ReturnType<typeof pic>;
@@ -89,7 +89,7 @@ function Lightbox({ photos, start, onClose }: { photos: P[]; start: number; onCl
   );
 }
 
-export function Gallery({ keys, plain }: { keys: PhotoKey[]; plain?: boolean }) {
+export function Gallery({ keys, plain }: { keys: PhotoRef[]; plain?: boolean }) {
   const photos = useMemo(() => keys.map(pic), [keys]);
   const n = photos.length;
   const [open, setOpen] = useState<number | null>(null);

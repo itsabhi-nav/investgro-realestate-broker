@@ -3,7 +3,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { LayoutGrid, List, Search, SlidersHorizontal, X } from "@/components/ui/icons";
-import { BUILDERS, CITIES, LISTINGS, TYPES } from "@/lib/data";
+import { useSiteData } from "@/components/site/site-data";
 import { Select } from "@/components/ui/field";
 import { Button, buttonClass } from "@/components/ui/button";
 import { PropertyCard } from "./property-card";
@@ -13,6 +13,7 @@ import { Sheet } from "@/components/site/sheet";
 import { ConsultStrip } from "@/components/site/consult-strip";
 
 export function Explorer() {
+  const { builders: BUILDERS, cities: CITIES, listings: LISTINGS, types: TYPES } = useSiteData();
   const sp = useSearchParams();
   const router = useRouter();
   const path = usePathname();
@@ -31,7 +32,7 @@ export function Explorer() {
     if (sort === "name") r.sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "city") r.sort((a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name));
     return r;
-  }, [sp]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sp, LISTINGS, city, builder, type, sort]); // eslint-disable-line react-hooks/exhaustive-deps
   const chips = [["city", city], ["builder", builder], ["type", type], ["q", get("q")]].filter(([, v]) => v);
   const clear = () => { setQ(""); router.replace(path, { scroll: false }); };
 

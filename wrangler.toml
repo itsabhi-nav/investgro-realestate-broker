@@ -1,0 +1,27 @@
+name = "investgro"
+main = ".open-next/worker.js"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = true
+
+# Static assets (public/) + Next assets served by the Worker.
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+html_handling = "none"
+
+[vars]
+SITE_URL = "http://localhost:3000"
+NEXT_PUBLIC_SITE_URL = "http://localhost:3000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "investgro"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "db/migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "investgro-media"

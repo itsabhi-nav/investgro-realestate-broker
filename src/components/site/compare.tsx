@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { Compare as CompareIcon, X } from "@/components/ui/icons";
-import { getListing, pic } from "@/lib/data";
+import { pic, type Listing } from "@/lib/data";
+import { useSiteData } from "./site-data";
 import { cn } from "@/lib/utils";
 
 const KEY = "investgro:compare";
@@ -14,26 +15,29 @@ type Ctx = { slugs: string[]; has: (s: string) => boolean; toggle: (s: string) =
 const C = createContext<Ctx | null>(null);
 export const useCompare = () => { const c = useContext(C); if (!c) throw new Error("CompareProvider missing"); return c; };
 
-export function CompareProvider({ children }: { children: React.ReactNode }) {
+export function CompareProvider({ children, catalog = [] }: { children: React.ReactNode; catalog?: Listing[] }) {
+  const known = useCallback((s: string) => catalog.some((l) => l.slug === s), [catalog]);
   const [slugs, setSlugs] = useState<string[]>([]);
-  useEffect(() => { try { setSlugs((JSON.parse(localStorage.getItem(KEY) || "[]") as string[]).filter((s) => getListing(s)).slice(0, MAX_COMPARE)); } catch {} }, []);
+  useEffect(() => { try { setSlugs((JSON.parse(localStorage.getItem(KEY) || "[]") as string[]).filter((s) => known(s)).slice(0, MAX_COMPARE)); } catch {} }, [known]);
   const commit = useCallback((next: string[]) => { setSlugs(next); try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {} }, []);
   const toggle = useCallback((s: string) => {
     setSlugs((cur) => {
       let next: string[];
       if (cur.includes(s)) next = cur.filter((x) => x !== s);
       else if (cur.length >= MAX_COMPARE) { next = [...cur.slice(1), s]; queueMicrotask(() => toast(`Compare holds ${MAX_COMPARE} properties. Replaced the first one.`)); }
-      else { next = [...cur, s]; queueMicrotask(() => toast(`${getListing(s)?.name ?? "Property"} added to compare`)); }
+      else { next = [...cur, s]; queueMicrotask(() => toast(`${catalog.find((x) => x.slug === s)?.name ?? "Property"} added to compare`)); }
       try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
       return next;
     });
-  }, []);
-  const v = useMemo<Ctx>(() => ({ slugs, has: (s) => slugs.includes(s), toggle, set: (s) => commit(s.filter((x) => getListing(x)).slice(0, MAX_COMPARE)), remove: (s) => commit(slugs.filter((x) => x !== s)), clear: () => commit([]) }), [slugs, toggle, commit]);
+  }, [catalog]);
+  const v = useMemo<Ctx>(() => ({ slugs, has: (s) => slugs.includes(s), toggle, set: (s) => commit(s.filter((x) => known(x)).slice(0, MAX_COMPARE)), remove: (s) => commit(slugs.filter((x) => x !== s)), clear: () => commit([]) }), [slugs, toggle, commit, known]);
   return <C.Provider value={v}>{children}</C.Provider>;
 }
 
 /** Floating tray: shows what is selected and takes you to the comparison. */
 export function CompareBar() {
+  const { listings } = useSiteData();
+  const getListing = (slug: string) => listings.find((l) => l.slug === slug);
   const { slugs, remove, clear } = useCompare();
   const path = usePathname();
   if (!slugs.length || path === "/compare") return null;

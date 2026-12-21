@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { LISTINGS } from "@/lib/data";
 import { PropertyCard } from "@/components/property/property-card";
+import { useSiteData } from "./site-data";
 
 const KEY = "investgro:recent";
 const read = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
@@ -12,6 +12,7 @@ export function TrackView({ slug }: { slug: string }) {
 }
 
 export function RecentlyViewed({ exclude, title = "Recently viewed" }: { exclude?: string; title?: string }) {
+  const { listings: LISTINGS } = useSiteData();
   const [slugs, setSlugs] = useState<string[]>([]);
   useEffect(() => setSlugs(read().filter((s) => s !== exclude).slice(0, 3)), [exclude]);
   const items = slugs.map((s) => LISTINGS.find((l) => l.slug === s)).filter(Boolean) as typeof LISTINGS;

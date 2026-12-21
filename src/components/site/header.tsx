@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Heart, Menu, MessageCircle, Phone, Search, Trash2 } from "@/components/ui/icons";
-import { waLink, track } from "@/lib/contact";
-import { SITE, getListing, pic, fmtPrice } from "@/lib/data";
+import { track, waLinkFor } from "@/lib/contact";
+import { pic, fmtPrice } from "@/lib/data";
+import { useSiteData } from "./site-data";
 import { cn } from "@/lib/utils";
 import { buttonClass } from "@/components/ui/button";
 import { Sheet } from "./sheet";
@@ -24,6 +25,8 @@ export function Header() {
   const { slugs, open, setOpen, toggle } = useShortlist();
   const lead = useLead();
   const cmp = useCompare();
+  const { site: SITE, listings } = useSiteData();
+  const getListing = (s: string) => listings.find((l) => l.slug === s);
   useEffect(() => { const f = () => setY(window.scrollY); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   useEffect(() => setMenu(false), [path]);
   const overHero = path === "/" && y < 60;
@@ -58,7 +61,7 @@ export function Header() {
               <Heart className="size-5" />
               {slugs.length > 0 && <span className="absolute right-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-bronze text-[11px] font-bold text-white">{slugs.length}</span>}
             </button>
-            <a href={waLink()} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "header" })} aria-label="Chat on WhatsApp" className="hidden size-11 place-items-center rounded-full bg-[#25D366] text-white transition-transform hover:scale-105 md:grid"><MessageCircle className="size-5" /></a>
+            <a href={waLinkFor(SITE)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "header" })} aria-label="Chat on WhatsApp" className="hidden size-11 place-items-center rounded-full bg-[#25D366] text-white transition-transform hover:scale-105 md:grid"><MessageCircle className="size-5" /></a>
             <span className="hidden md:inline-flex"><Link href="/contact" className={buttonClass({ variant: overHero ? "glass" : "forest", size: "sm" })}>Enquire now</Link></span>
             <button type="button" onClick={() => setMenu(true)} aria-label="Open menu" className="grid size-11 place-items-center rounded-full md:hidden"><Menu className="size-6" /></button>
           </div>

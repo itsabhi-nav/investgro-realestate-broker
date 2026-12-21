@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, MapPin } from "@/components/ui/icons";
-import { LISTINGS, fmtPrice, pic, type Listing } from "@/lib/data";
+import { fmtPrice, pic, type Listing } from "@/lib/data";
+import { getListings } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { ShortlistButton } from "@/components/site/shortlist-button";
 
@@ -28,7 +29,8 @@ function Tile({ l, big, priority }: { l: Listing; big?: boolean; priority?: bool
   );
 }
 
-export function FeaturedBento() {
+export async function FeaturedBento() {
+  const LISTINGS = await getListings();
   const f = LISTINGS.filter((l) => l.featured);
   return (
     <div className="grid gap-4 md:grid-cols-[1.35fr_1fr] md:gap-5">

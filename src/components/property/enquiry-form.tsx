@@ -5,8 +5,8 @@ import { z } from "zod";
 import { Loader2 } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
-import { LISTINGS } from "@/lib/data";
-import { enquiryWhatsAppLink, track } from "@/lib/contact";
+import { enquiryWhatsAppLinkFor, track } from "@/lib/contact";
+import { useSite, useSiteData } from "@/components/site/site-data";
 
 export type LeadKind = "enquiry" | "visit" | "callback" | "brochure" | "price";
 const schema = z.object({
@@ -24,10 +24,16 @@ const schema = z.object({
 type V = z.infer<typeof schema>;
 
 export function EnquiryForm({ kind = "enquiry", property, pickProperty, dark, qualify }: { kind?: LeadKind; property?: string; pickProperty?: boolean; dark?: boolean; qualify?: boolean }) {
+  const site = useSite();
+  const { listings: LISTINGS } = useSiteData();
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<V>({ resolver: zodResolver(schema), defaultValues: { property: property ?? "", time: "10:00", mode: "Site visit" } });
   const today = new Date().toISOString().slice(0, 10);
   const onSubmit = async (v: V) => {
-    const url = enquiryWhatsAppLink({ Request: ({ visit: "Site visit", callback: "Call back", brochure: "Brochure", price: "Price and details", enquiry: "Enquiry" } as const)[kind], Name: v.name, Phone: v.phone, Email: v.email, Property: v.property, "Buying for": v.purpose, Timeline: v.timeline, "Preferred date": kind === "visit" ? v.date : undefined, "Preferred time": kind === "visit" ? v.time : undefined, "Meeting preference": kind === "visit" ? v.mode : undefined, Message: v.message, Page: location.pathname });
+    // Save the lead first (same WhatsApp flow afterwards). Failure never blocks the customer.
+    try {
+      await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: v.name, phone: v.phone, email: v.email || undefined, message: v.message, property: v.property || property, kind, date: v.date, time: v.time, mode: v.mode, purpose: v.purpose, timeline: v.timeline, source: `${location.pathname}${location.search}` }) });
+    } catch {}
+    const url = enquiryWhatsAppLinkFor(site, { Request: ({ visit: "Site visit", callback: "Call back", brochure: "Brochure", price: "Price and details", enquiry: "Enquiry" } as const)[kind], Name: v.name, Phone: v.phone, Email: v.email, Property: v.property, "Buying for": v.purpose, Timeline: v.timeline, "Preferred date": kind === "visit" ? v.date : undefined, "Preferred time": kind === "visit" ? v.time : undefined, "Meeting preference": kind === "visit" ? v.mode : undefined, Message: v.message, Page: location.pathname });
     track("whatsapp_enquiry", { kind, property: v.property });
     window.location.assign(url);
   };

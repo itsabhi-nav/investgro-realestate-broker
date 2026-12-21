@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { MessageCircle, PhoneCall } from "@/components/ui/icons";
 import { pic, type PhotoKey } from "@/lib/data";
-import { track, waLink } from "@/lib/contact";
+import { track, waLinkFor } from "@/lib/contact";
+import { useSite } from "@/components/site/site-data";
+import { HOME_DEFAULT } from "@/lib/defaults";
 import { buttonClass } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/property/enquiry-form";
 import { LeadButton } from "@/components/site/lead-button";
@@ -22,7 +24,8 @@ const SLIDES: { k: PhotoKey; label: string }[] = [
 ];
 const ease = [0.16, 1, 0.3, 1] as const;
 
-export function Hero() {
+export function Hero({ badge = HOME_DEFAULT.heroBadge, title = HOME_DEFAULT.heroTitle, sub = HOME_DEFAULT.heroSub }: { badge?: string; title?: string; sub?: string } = {}) {
+  const site = useSite();
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const [idx, setIdx] = useState(0);
@@ -49,12 +52,12 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 pt-24 md:px-8 md:pt-32 lg:grid-cols-[1fr_380px] lg:gap-16 lg:px-12">
         <div>
-          <span style={{ animationDelay: ".1s" }} className="animate-rise mb-4 hidden items-center gap-2 rounded-[8px] border border-white/25 bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold backdrop-blur-md sm:inline-flex"><span className="size-1.5 rounded-full bg-bronze-2" />Noida · Greater Noida · Ghaziabad · Mohali</span>
-          <h1 style={{ animationDelay: "0.2s" }} className="animate-rise max-w-[16ch] text-[clamp(2rem,5.2vw,4.6rem)] font-bold leading-[1.05] tracking-[-0.035em]">Premium residential properties across India.</h1>
-          <p style={{ animationDelay: "0.4s" }} className="animate-rise mt-3 max-w-md text-[15px] text-white/85 md:mt-5 md:text-lg">Explore apartments and residences by city, developer and budget. Compare prices, amenities, possession timelines and RERA details.</p>
+          <span style={{ animationDelay: ".1s" }} className="animate-rise mb-4 hidden items-center gap-2 rounded-[8px] border border-white/25 bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold backdrop-blur-md sm:inline-flex"><span className="size-1.5 rounded-full bg-bronze-2" />{badge}</span>
+          <h1 style={{ animationDelay: "0.2s" }} className="animate-rise max-w-[16ch] text-[clamp(2rem,5.2vw,4.6rem)] font-bold leading-[1.05] tracking-[-0.035em]">{title}</h1>
+          <p style={{ animationDelay: "0.4s" }} className="animate-rise mt-3 max-w-md text-[15px] text-white/85 md:mt-5 md:text-lg">{sub}</p>
           <div style={{ animationDelay: "0.55s" }} className="animate-rise mt-5 flex flex-wrap gap-2.5 md:mt-7 md:gap-3">
             <LeadButton kind="callback" variant="bronze" size="lg" className="h-12 px-5 md:h-14 md:px-9"><PhoneCall />Get a call back</LeadButton>
-            <a href={waLink()} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "hero" })} className={buttonClass({ variant: "glass", size: "lg", className: "h-12 px-5 md:h-14 md:px-9" })}><MessageCircle />WhatsApp</a>
+            <a href={waLinkFor(site)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "hero" })} className={buttonClass({ variant: "glass", size: "lg", className: "h-12 px-5 md:h-14 md:px-9" })}><MessageCircle />WhatsApp</a>
             <Link href="/properties" className={buttonClass({ variant: "glass", size: "lg", className: "hidden border-transparent bg-transparent underline underline-offset-4 hover:bg-transparent hover:text-bronze-2 sm:inline-flex" })}>Browse properties</Link>
           </div>
           <div className="mt-8 hidden gap-1.5 lg:flex" role="group" aria-label="Hero photographs">

@@ -5,8 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { ArrowRight, Check, Compare, MessageCircle, Phone, Plus, Share2, X } from "@/components/ui/icons";
-import { LISTINGS, fmtPrice, getListing, pic, type Listing } from "@/lib/data";
-import { telHref, track, waForProperty, waLink } from "@/lib/contact";
+import { fmtPrice, pic, type Listing } from "@/lib/data";
+import { telHrefFor, track, waForPropertyFor, waLinkFor } from "@/lib/contact";
+import { useSite, useSiteData } from "@/components/site/site-data";
 import { useCompare } from "@/components/site/compare";
 import { useLead } from "@/components/site/lead";
 import { PropertyPicker } from "./property-picker";
@@ -23,7 +24,7 @@ const FACTS: Row[] = [
   { label: "Total units", get: (l) => (l.units ? String(l.units) : undefined) }, { label: "Towers", get: (l) => (l.towers ? String(l.towers) : undefined) }, { label: "Floors", get: (l) => (l.floors ? String(l.floors) : undefined) }, { label: "Area (acres)", get: (l) => (l.acres ? String(l.acres) : undefined) },
 ];
 
-function suggestedPairs() {
+function suggestedPairs(LISTINGS: Listing[]) {
   const out: [Listing, Listing][] = []; const seen = new Set<string>();
   const add = (a: Listing, b: Listing) => { const k = [a.slug, b.slug].sort().join("|"); if (a.slug !== b.slug && !seen.has(k)) { seen.add(k); out.push([a, b]); } };
   const cities = [...new Set(LISTINGS.map((l) => l.city))];
@@ -60,6 +61,10 @@ function Empty({ onAdd }: { onAdd: () => void }) {
 }
 
 export function CompareView() {
+  const site = useSite();
+  const { listings } = useSiteData();
+  const getListing = (s: string) => listings.find((l) => l.slug === s);
+  const telHref = telHrefFor(site);
   const sp = useSearchParams();
   const { slugs, set, remove, toggle } = useCompare();
   const lead = useLead();
@@ -69,7 +74,7 @@ export function CompareView() {
   const items = slugs.map((s) => getListing(s)).filter(Boolean) as Listing[];
   const [A, B] = [items[0], items[1]];
   const both = !!(A && B);
-  const pairs = useMemo(suggestedPairs, []);
+  const pairs = useMemo(() => suggestedPairs(listings), [listings]);
 
   const pick = (slot: number) => (slug: string) => {
     const next = [...slugs]; if (slot < next.length) next[slot] = slug; else next.push(slug);
@@ -178,7 +183,7 @@ export function CompareView() {
                   <div key={l.slug} className="grid content-start gap-2">
                     <p className="truncate text-[13px] font-bold">{l.name}</p>
                     <button type="button" onClick={() => { track("compare_enquire", { property: l.name }); lead.open("price", l.name); }} className="h-11 rounded-[10px] bg-forest px-2 text-[13px] font-semibold text-ivory hover:bg-forest-2 md:text-sm">Get price details</button>
-                    <a href={waForProperty(l.name)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "compare", property: l.name })} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[10px] border border-[#25D366]/60 text-[13px] font-semibold text-[#128C4A] hover:bg-[#25D366] hover:text-white md:text-sm"><MessageCircle className="size-[18px]" />WhatsApp</a>
+                    <a href={waForPropertyFor(site, l.name)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "compare", property: l.name })} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[10px] border border-[#25D366]/60 text-[13px] font-semibold text-[#128C4A] hover:bg-[#25D366] hover:text-white md:text-sm"><MessageCircle className="size-[18px]" />WhatsApp</a>
                     <Link href={`/properties/${l.slug}`} className="inline-flex h-10 items-center justify-center text-[13px] font-semibold underline underline-offset-4">View project</Link>
                   </div>
                 ))}
@@ -189,7 +194,7 @@ export function CompareView() {
               <div><p className="text-xl font-bold tracking-tight md:text-2xl">Still can’t decide?</p><p className="mt-1 max-w-md text-[15px] text-ivory/75">Ask an advisor to compare {A.name} and {B.name} for your budget and needs. It is free.</p></div>
               <div className="flex flex-wrap gap-2.5">
                 <button type="button" onClick={() => lead.open("callback", names)} className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-bronze-2 px-5 text-sm font-semibold text-ink hover:bg-[#e0c283]"><Phone className="size-[18px]" />Get a call back</button>
-                <a href={waLink(`Hi, I am comparing ${A.name} and ${B.name}. Can you help me decide?`)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "compare_help" })} className="inline-flex h-12 items-center gap-2 rounded-[10px] border border-white/40 px-5 text-sm font-semibold hover:bg-white hover:text-ink"><MessageCircle className="size-[18px]" />WhatsApp</a>
+                <a href={waLinkFor(site, `Hi, I am comparing ${A.name} and ${B.name}. Can you help me decide?`)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "compare_help" })} className="inline-flex h-12 items-center gap-2 rounded-[10px] border border-white/40 px-5 text-sm font-semibold hover:bg-white hover:text-ink"><MessageCircle className="size-[18px]" />WhatsApp</a>
                 <a href={telHref} onClick={() => track("call_click", { from: "compare_help" })} className="inline-flex h-12 items-center gap-2 rounded-[10px] border border-white/40 px-5 text-sm font-semibold hover:bg-white hover:text-ink sm:hidden"><Phone className="size-[18px]" />Call</a>
               </div>
             </section>

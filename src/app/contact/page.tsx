@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Mail, MessageCircle, Phone } from "@/components/ui/icons";
-import { SITE } from "@/lib/data";
+import { getSite } from "@/lib/store";
 import { ContactTabs } from "@/components/site/contact-tabs";
 import { IconBadge } from "@/components/ui/icon-badge";
 import { PageHero } from "@/components/site/page-hero";
 
 export const metadata: Metadata = { title: "Contact", description: "Send an enquiry or book a site visit, call or video walkthrough.", alternates: { canonical: "/contact" }, openGraph: { url: "/contact" } };
+export const dynamic = "force-dynamic";
 export default async function Contact({ searchParams }: { searchParams: Promise<{ property?: string }> }) {
-  const { property } = await searchParams;
+  const [{ property }, SITE] = await Promise.all([searchParams, getSite()]);
   const tel = SITE.phone.replace(/\s/g, "");
   const rows = [[Phone, "Phone", SITE.phone, `tel:${tel}`], [Mail, "Email", SITE.email, `mailto:${SITE.email}`], [MessageCircle, "WhatsApp", "Message us", `https://wa.me/${SITE.whatsapp}`]] as const;
   return (

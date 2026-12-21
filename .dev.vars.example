@@ -1,0 +1,6 @@
+SITE_URL=http://localhost:3000
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=dev-password-change-me
+SESSION_SECRET=dev-secret-change-me-long-random-secret
+COOKIE_INSECURE=1

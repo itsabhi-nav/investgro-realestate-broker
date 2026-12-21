@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LISTINGS, SITE } from "@/lib/data";
+import { getHome, getListings, getSite } from "@/lib/store";
 import { Hero } from "@/components/home/hero";
 import { SearchCard } from "@/components/home/search-card";
 import { FeaturedBento } from "@/components/home/featured-bento";
@@ -18,12 +18,14 @@ import { buttonClass } from "@/components/ui/button";
 
 const wrap = "mx-auto max-w-[1440px] px-5 md:px-8 lg:px-12";
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
-export default function Home() {
+export const dynamic = "force-dynamic";
+export default async function Home() {
+  const [SITE, home, LISTINGS] = await Promise.all([getSite(), getHome(), getListings()]);
   const tel = SITE.phone.replace(/\s/g, "");
   const more = LISTINGS.filter((l) => !l.featured);
   return (
     <>
-      <Hero />
+      <Hero badge={home.heroBadge} title={home.heroTitle} sub={home.heroSub} />
       <div className={`${wrap} relative z-20 -mt-16 md:-mt-20`}><SearchCard /></div>
 
       <section className="pb-12 pt-12 md:pb-24 md:pt-20"><div className={wrap}>
@@ -50,7 +52,7 @@ export default function Home() {
 
       <section className="py-12 md:py-24"><div className={wrap}>
         <SectionHead title="Buying a home, handled properly" text="From the first shortlist to the keys, one team stays with you." />
-        <WhyUs />
+        <WhyUs points={home.whyPoints} />
       </div></section>
 
       <section className="py-12 md:py-24"><div className={wrap}>
@@ -67,7 +69,7 @@ export default function Home() {
           <p className="mt-3 max-w-sm text-[15px] text-ink-2 md:text-base">Can’t find your answer? Our advisors are a call away.</p>
           <a href={`tel:${tel}`} className={buttonClass({ variant: "forest", className: "mt-6" })}>Call {SITE.phone}</a>
         </Reveal>
-        <Reveal delay={0.1}><Faq /></Reveal>
+        <Reveal delay={0.1}><Faq items={home.faqItems} /></Reveal>
       </div></section>
 
       <CtaBand />

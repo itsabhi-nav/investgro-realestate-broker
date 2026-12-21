@@ -7,7 +7,8 @@ import type { LeadKind } from "@/components/property/enquiry-form";
 import { Skel } from "./skeletons";
 
 const EnquiryForm = dynamic(() => import("@/components/property/enquiry-form").then((m) => m.EnquiryForm), { ssr: false, loading: () => <div className="grid gap-3" aria-busy><Skel className="h-12" /><Skel className="h-12" /><Skel className="h-12" /></div> });
-import { telHref, track, waForProperty, waLink } from "@/lib/contact";
+import { telHrefFor, track, waForPropertyFor, waLinkFor } from "@/lib/contact";
+import { useSite } from "./site-data";
 import { TrustRow } from "./trust-row";
 
 const META: Record<LeadKind, { title: string; text: string }> = {
@@ -22,6 +23,8 @@ const C = createContext<Ctx | null>(null);
 export const useLead = () => { const c = useContext(C); if (!c) throw new Error("LeadProvider missing"); return c; };
 
 export function LeadProvider({ children }: { children: React.ReactNode }) {
+  const site = useSite();
+  const telHref = telHrefFor(site);
   const [s, setS] = useState<{ kind: LeadKind; property?: string } | null>(null);
   const [n, setN] = useState(0);
   const open = useCallback((kind: LeadKind, property?: string) => { setN((x) => x + 1); setS({ kind, property }); }, []);
@@ -43,7 +46,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
             {s && <EnquiryForm key={n} kind={s.kind} property={s.property} />}
             <div className="mt-5 flex items-center gap-3 border-t border-line pt-4 text-sm"><span className="text-ink-2">Or reach us now:</span>
               <a href={telHref} onClick={() => track("call_click", { from: "lead_modal" })} className="font-semibold underline underline-offset-4">Call</a>
-              <a href={s?.property ? waForProperty(s.property) : waLink()} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "lead_modal" })} className="font-semibold text-[#128C4A] underline underline-offset-4">WhatsApp</a></div>
+              <a href={s?.property ? waForPropertyFor(site, s.property) : waLinkFor(site)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "lead_modal" })} className="font-semibold text-[#128C4A] underline underline-offset-4">WhatsApp</a></div>
             <TrustRow className="mt-3" />
           </Dialog.Content>
         </Dialog.Portal>

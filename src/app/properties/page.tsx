@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LISTINGS } from "@/lib/data";
+import { getListings } from "@/lib/store";
 import { Explorer } from "@/components/property/explorer";
 import { ListingsSkeleton } from "@/components/site/skeletons";
 import { PageHero } from "@/components/site/page-hero";
@@ -11,7 +11,9 @@ const title = "Residential properties in Noida and beyond";
 const description = "Explore residential projects in Noida, Greater Noida, Ghaziabad, Yamuna Expressway and Mohali. Compare by city, developer and property type.";
 export const metadata: Metadata = { title, description, alternates: { canonical: "/properties" }, openGraph: { title, description, url: "/properties" }, twitter: { card: "summary_large_image", title, description } };
 
-export default function PropertiesPage() {
+export const dynamic = "force-dynamic";
+export default async function PropertiesPage() {
+  const LISTINGS = await getListings();
   return (
     <>
       <PageHero title="Find your next home" text="Filter by city, developer and type. Save the ones you like." photo="nimbus-express-park-view-2-1" crumb="Properties" />

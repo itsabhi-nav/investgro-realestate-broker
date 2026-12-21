@@ -10,6 +10,8 @@ export const SITE = {
 
 export type PhotoKey = keyof typeof PH;
 type Photo = { w: number; h: number; alt: string; by: string; lic: string; page: string; src: string };
+/** A seeded photo key ("the-arista-luxe-1"), an uploaded media URL, or a full photo object from the DB. */
+export type PhotoRef = PhotoKey | string | { src: string; w?: number; h?: number; alt?: string; blur?: string };
 export const PH = {
   "prestige-sector-150-1": { src: "/images/prestige-sector-150-1.jpg", w: 1400, h: 800, alt: "Illustrative artist impression of residential towers", by: "prestigenoidaproject.com", lic: "Permission for reuse unverified", page: "prestige-sector-150" },
   "prestige-sector-150-2": { src: "/images/prestige-sector-150-details.jpg", w: 447, h: 447, alt: "Prestige Sector 150 Noida project information graphic", by: "Client supplied", lic: "Client supplied; verify image rights", page: "prestige-sector-150" },
@@ -673,7 +675,13 @@ export const PH = {
   }
 } satisfies Record<string, Photo>;
 import blurs from "./blur.json";
-export const pic = (k: PhotoKey) => ({ ...PH[k], src: PH[k].src, blur: (blurs as Record<string, string>)[k] });
+const FALLBACK_BLUR = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+export function pic(k: PhotoRef) {
+  if (k && typeof k === "object") return { src: k.src, w: k.w ?? 1600, h: k.h ?? 1000, alt: k.alt ?? "", blur: k.blur ?? FALLBACK_BLUR };
+  const hit = (PH as Record<string, Photo>)[k as string];
+  if (hit) return { ...hit, src: hit.src, blur: (blurs as Record<string, string>)[k as string] ?? FALLBACK_BLUR };
+  return { src: String(k), w: 1600, h: 1000, alt: "", blur: FALLBACK_BLUR };
+}
 
 export const CITIES = [
   {
@@ -706,7 +714,7 @@ export const CITIES = [
     "photo": "horizon-belmond-1",
     "note": "Premium sector-led residences in Greater Chandigarh"
   }
-] as const satisfies readonly { name: string; photo: PhotoKey; note: string }[];
+] as const satisfies readonly { name: string; photo: string; note: string }[];
 
 export const BUILDERS = [
   "Prestige Group",
@@ -731,7 +739,7 @@ export const TYPES = ["Apartment"] as const;
 
 export type Listing = {
   slug: string; name: string; builder: string; city: string; locality: string;
-  type: (typeof TYPES)[number]; featured: boolean; photos: PhotoKey[]; blurb: string;
+  type: string; featured: boolean; photos: PhotoRef[]; blurb: string;
   price?: number; amenities: string[];
   priceMax?: number; bhk?: string; possession?: string; rera?: string; status?: string;
   units?: number; towers?: number; floors?: number; acres?: number;
@@ -739,11 +747,34 @@ export type Listing = {
   nearby?: { kind: string; name: string; km: number }[];
   developerAbout?: string;
   disclaimer?: string;
+  mapLat?: number; mapLng?: number;
 };
+
+/** "lat,lng" when an exact map pin is set in admin, else null (fall back to text search). */
+export function mapCoords(l: Listing): string | null {
+  if (l.mapLat == null || l.mapLng == null) return null;
+  const lat = Number(l.mapLat); const lng = Number(l.mapLng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+  return `${lat},${lng}`;
+}
+
+function mapQuery(l: Listing): string {
+  return mapCoords(l) ?? `${l.name}, ${l.locality}, ${l.city}`;
+}
+
+export function mapEmbedSrc(l: Listing): string {
+  return `https://www.google.com/maps?q=${encodeURIComponent(mapQuery(l))}&output=embed`;
+}
+
+export function mapOpenHref(l: Listing): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery(l))}`;
+}
 
 export const LISTINGS: Listing[] = [
   {
-    slug: "prestige-sector-150", name: "Prestige Sector 150", builder: "Prestige Group", city: "Noida", locality: "Sector 150", type: "Apartment", featured: false,
+    slug: "prestige-sector-150",
+    mapLat: 28.4174211, mapLng: 77.4877634, name: "Prestige Sector 150", builder: "Prestige Group", city: "Noida", locality: "Sector 150", type: "Apartment", featured: false,
     photos: ["prestige-sector-150-1", "prestige-sector-150-2", "prestige-sector-150-3"],
     blurb: "Discover Prestige Sector 150, a planned residential project in Noida. Explore the location, proposed amenities and project details with our team.",
     amenities: ["Clubhouse", "Swimming pool", "Fitness centre", "Landscaped gardens", "Jogging track"],
@@ -752,6 +783,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "the-arista-luxe",
+    mapLat: 28.4935751, mapLng: 77.4064223,
     "name": "The Arista Luxe",
     "builder": "OPC Group",
     "city": "Noida",
@@ -834,6 +866,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "paras-tierea",
+    mapLat: 28.5060768, mapLng: 77.4106671,
     "name": "Paras Tierea",
     "builder": "Supertech",
     "city": "Noida",
@@ -919,6 +952,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "ace-starlit",
+    mapLat: 28.4450592, mapLng: 77.4708685,
     "name": "Ace Starlit",
     "builder": "Ace Group",
     "city": "Noida",
@@ -1005,6 +1039,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "gaur-sports-wood",
+    mapLat: 28.5632213, mapLng: 77.3995259,
     "name": "Gaur Sportswood",
     "builder": "Gaurs Group",
     "city": "Noida",
@@ -1107,6 +1142,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "ajnara-ambrosia",
+    mapLat: 28.5826895, mapLng: 77.407419,
     "name": "Ajnara Ambrosia",
     "builder": "Ajnara Group",
     "city": "Noida",
@@ -1194,6 +1230,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "nimbus-express-park-view-2",
+    mapLat: 28.4310716, mapLng: 77.5024607,
     "name": "Express Park View 2",
     "builder": "Nimbus Projects",
     "city": "Greater Noida West",
@@ -1273,6 +1310,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "ajnara-le-garden",
+    mapLat: 28.6072318, mapLng: 77.4553316,
     "name": "Ajnara Le Garden",
     "builder": "Ajnara Group",
     "city": "Greater Noida West",
@@ -1364,6 +1402,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "arihant-ambar",
+    mapLat: 28.5560419, mapLng: 77.4430359,
     "name": "Arihant Ambar",
     "builder": "Arihant Group",
     "city": "Greater Noida West",
@@ -1445,6 +1484,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "panchsheel-greens",
+    mapLat: 28.6094736, mapLng: 77.4450708,
     "name": "Panchsheel Greens",
     "builder": "Panchsheel Group Builders",
     "city": "Greater Noida West",
@@ -1518,6 +1558,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "gaur-aspire-centurian-park",
+    mapLat: 28.5940413, mapLng: 77.440612,
     "name": "Gaur Aspire Centurian Park",
     "builder": "Gaurs Group",
     "city": "Greater Noida West",
@@ -1599,6 +1640,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "eldeco-7-peaks-residences",
+    mapLat: 28.4557917, mapLng: 77.5627213,
     "name": "Eldeco 7 Peaks Residences",
     "builder": "Eldeco Group",
     "city": "Greater Noida",
@@ -1663,6 +1705,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "renox-thrive",
+    mapLat: 28.5726772, mapLng: 77.4760778,
     "name": "Renox Thrive",
     "builder": "Renox Group",
     "city": "Greater Noida",
@@ -1732,6 +1775,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "irish-platinum",
+    mapLat: 28.5730539, mapLng: 77.4822629,
     "name": "Irish Platinum",
     "builder": "Irish Developers",
     "city": "Greater Noida",
@@ -1807,6 +1851,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "apex-quebec",
+    mapLat: 28.6466185, mapLng: 77.4017255,
     "name": "Apex Quebec",
     "builder": "Apex Group",
     "city": "Ghaziabad",
@@ -1873,6 +1918,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "ramprastha-attalika",
+    mapLat: 28.6495742, mapLng: 77.3447404,
     "name": "Ramprastha Attalika",
     "builder": "Ramprastha Group",
     "city": "Ghaziabad",
@@ -1945,6 +1991,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "ats-advantage",
+    mapLat: 28.6392157, mapLng: 77.3650642,
     "name": "ATS Advantage",
     "builder": "ATS Infrastructure Ltd.",
     "city": "Ghaziabad",
@@ -2029,6 +2076,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "ace-verde",
+    mapLat: 28.3344605, mapLng: 77.5458355,
     "name": "Ace Verde",
     "builder": "Ace Group",
     "city": "Yamuna Expressway",
@@ -2120,6 +2168,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "ace-terra",
+    mapLat: 28.2925132, mapLng: 77.5589173,
     "name": "Ace Terra",
     "builder": "Ace Group",
     "city": "Yamuna Expressway",
@@ -2188,6 +2237,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "horizon-belmond",
+    mapLat: 30.6869014, mapLng: 76.6893032,
     "name": "Horizon Belmond",
     "builder": "Horizon Group Mohali",
     "city": "Mohali",
@@ -2261,6 +2311,7 @@ export const LISTINGS: Listing[] = [
   },
   {
     "slug": "the-medallion-aurum",
+    mapLat: 30.6751409, mapLng: 76.7289032,
     "name": "The Medallion Aurum",
     "builder": "The Medallion",
     "city": "Mohali",

@@ -8,7 +8,11 @@ export function MetaPixelPageViews() {
   const initial = useRef(true);
   useEffect(() => {
     if (initial.current) { initial.current = false; return; }
-    window.fbq?.("track", "PageView");
+    if (pathname.startsWith("/admin")) return;
+    try {
+      const fbq = window.fbq as unknown as { callMethod?: unknown; queue?: unknown } | undefined;
+      if (fbq && (fbq.callMethod || Array.isArray(fbq.queue))) window.fbq?.("track", "PageView");
+    } catch { /* pixel not ready yet — never break navigation */ }
   }, [pathname, params]);
   return null;
 }

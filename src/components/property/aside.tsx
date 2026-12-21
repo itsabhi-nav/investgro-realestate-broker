@@ -2,8 +2,8 @@
 import * as Tabs from "@radix-ui/react-tabs";
 import { useEffect, useState } from "react";
 import { Check, MessageCircle, Phone } from "@/components/ui/icons";
-import { SITE } from "@/lib/data";
-import { telHref, track, waForProperty } from "@/lib/contact";
+import { telHrefFor, track, waForPropertyFor } from "@/lib/contact";
+import { useSite } from "@/components/site/site-data";
 import { TrustRow } from "@/components/site/trust-row";
 import { EnquiryForm } from "./enquiry-form";
 
@@ -43,12 +43,14 @@ function Row({ href, icon, label, value, tone, onClick, external }: { href: stri
 }
 
 function DirectContact({ property }: { property: string }) {
+  const SITE = useSite();
+  const telHref = telHrefFor(SITE);
   return (
     <section aria-labelledby="direct-title" className="rounded-[20px] border border-line bg-white p-4 card-shadow md:p-5">
       <h2 id="direct-title" className="mb-3 text-[15px] font-bold">Prefer to talk? Reach us directly</h2>
       <div className="grid gap-2.5">
         <Row href={telHref} onClick={() => track("call_click", { from: "aside", property })} icon={<Phone className="size-5" />} label="Call us now" value={SITE.phone} tone="bg-forest" />
-        <Row href={waForProperty(property)} external onClick={() => track("whatsapp_click", { from: "aside", property })} icon={<MessageCircle className="size-5" />} label="WhatsApp" value="Chat with an advisor" tone="bg-[#25D366]" />
+        <Row href={waForPropertyFor(SITE, property)} external onClick={() => track("whatsapp_click", { from: "aside", property })} icon={<MessageCircle className="size-5" />} label="WhatsApp" value="Chat with an advisor" tone="bg-[#25D366]" />
       </div>
     </section>
   );

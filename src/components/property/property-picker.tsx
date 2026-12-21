@@ -3,14 +3,16 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Check, Search, X } from "@/components/ui/icons";
-import { LISTINGS, pic } from "@/lib/data";
+import { pic } from "@/lib/data";
+import { useSiteData } from "@/components/site/site-data";
 import { cn } from "@/lib/utils";
 
 /** Searchable chooser: bottom sheet on phones, centred dialog on desktop. */
 export function PropertyPicker({ open, onOpenChange, taken, onPick }: { open: boolean; onOpenChange: (o: boolean) => void; taken: string[]; onPick: (slug: string) => void }) {
+  const { listings: LISTINGS } = useSiteData();
   const [q, setQ] = useState("");
   const [city, setCity] = useState("");
-  const cities = useMemo(() => [...new Set(LISTINGS.map((l) => l.city))], []);
+  const cities = useMemo(() => [...new Set(LISTINGS.map((l) => l.city))], [LISTINGS]);
   const list = LISTINGS.filter((l) => (!city || l.city === city) && `${l.name} ${l.builder} ${l.locality} ${l.city}`.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <Dialog.Root open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) { setQ(""); setCity(""); } }}>

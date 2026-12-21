@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { CITIES, SITE } from "@/lib/data";
+import { getCities, getSite } from "@/lib/store";
 import { Logo } from "./logo";
 
 const col = "grid content-start gap-0.5 text-[15px] [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center [&_a]:text-ivory/90 [&_a:hover]:text-bronze-2";
 const legal = [["/privacy-policy", "Privacy Policy"], ["/terms", "Terms of Use"], ["/cookies", "Cookie Policy"]] as const;
 
-export function Footer() {
+export async function Footer() {
+  const [SITE, CITIES] = await Promise.all([getSite(), getCities()]);
   const tel = SITE.phone.replace(/\s/g, "");
   return (
     <footer className="bg-ink pb-20 text-ivory md:pb-0">

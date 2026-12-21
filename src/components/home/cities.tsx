@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight } from "@/components/ui/icons";
-import { CITIES, LISTINGS, pic } from "@/lib/data";
+import { pic } from "@/lib/data";
+import { useSiteData } from "@/components/site/site-data";
 import { cn } from "@/lib/utils";
 
 export function Cities() {
+  const { cities: CITIES, listings: LISTINGS } = useSiteData();
   const [active, setActive] = useState(0);
   return (
     <>

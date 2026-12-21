@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { pic, type PhotoKey } from "@/lib/data";
+import { pic, type PhotoRef } from "@/lib/data";
 
-export function PageHero({ title, text, photo, crumb }: { title: string; text?: string; photo: PhotoKey; crumb: string }) {
+export function PageHero({ title, text, photo, crumb }: { title: string; text?: string; photo: PhotoRef; crumb: string }) {
   const p = pic(photo);
   return (
     <section className="relative isolate overflow-hidden bg-ink text-white">

@@ -2,12 +2,13 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Search } from "@/components/ui/icons";
-import { BUILDERS, CITIES, TYPES } from "@/lib/data";
+import { useSiteData } from "@/components/site/site-data";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 export function SearchCard() {
+  const { cities: CITIES, builders: BUILDERS, types: TYPES } = useSiteData();
   const router = useRouter();
   const [city, setCity] = useState("");
   const [q, setQ] = useState("");

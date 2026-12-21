@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Baby, Building, Car, Dumbbell, Footprints, Gamepad2, MapPin, ShieldCheck, Trees, Waves, Zap, type IconType } from "@/components/ui/icons";
-import { LISTINGS, getListing, pic } from "@/lib/data";
+import { mapEmbedSrc, mapOpenHref, pic } from "@/lib/data";
+import { getBuilderDetail, getListing as getStoreListing, getListings, getSeo, getSite } from "@/lib/store";
 import { Gallery } from "@/components/property/gallery";
 import { SubNav } from "@/components/property/subnav";
 import { EnquirySidebar } from "@/components/property/aside";
@@ -21,16 +23,17 @@ import { RecentlyViewed, TrackView } from "@/components/site/recent";
 import { Reveal } from "@/components/site/reveal";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { SITE } from "@/lib/data";
 import { siteUrl } from "@/lib/site-url";
 
-export const dynamicParams = false;
-export function generateStaticParams() { return LISTINGS.map((l) => ({ slug: l.slug })); }
+export const dynamic = "force-dynamic";
+export async function generateStaticParams() { const ls = await getListings(); return ls.map((l) => ({ slug: l.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const l = getListing((await params).slug);
+  const slug = (await params).slug;
+  const l = await getStoreListing(slug);
   if (!l) return {};
-  const title = `${l.name}, ${l.locality}, ${l.city}`;
-  const description = `${l.name} by ${l.builder} in ${l.locality}, ${l.city}. ${l.blurb}`;
+  const seo = await getSeo(slug);
+  const title = seo.title || `${l.name}, ${l.locality}, ${l.city}`;
+  const description = seo.description || `${l.name} by ${l.builder} in ${l.locality}, ${l.city}. ${l.blurb}`;
   const url = `/properties/${l.slug}`;
   const photo = pic(l.photos[0]);
   return {
@@ -46,11 +49,12 @@ const AMENITY_ICON: Record<string, IconType> = { Clubhouse: Building, "Swimming 
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mb-5 text-[clamp(1.3rem,1.9vw,1.7rem)] font-bold leading-[1.15] before:mb-3 before:block before:h-[3px] before:w-10 before:bg-bronze-2 before:content-[''] md:mb-7">{children}</h2>;
 
 export default async function PropertyPage({ params }: { params: Promise<{ slug: string }> }) {
-  const l = getListing((await params).slug);
+  const [l, SITE, LISTINGS] = await Promise.all([getStoreListing((await params).slug), getSite(), getListings()]);
   if (!l) notFound();
   const rest = LISTINGS.filter((x) => x.slug !== l.slug).sort((a, b) => Number(b.city === l.city) - Number(a.city === l.city) || Number(b.builder === l.builder) - Number(a.builder === l.builder)).slice(0, 3);
   const sameBuilder = LISTINGS.filter((x) => x.builder === l.builder && x.slug !== l.slug);
-  const q = encodeURIComponent(`${l.name}, ${l.locality}, ${l.city}`);
+  const builderDetail = await getBuilderDetail(l.builder);
+  const mapSrc = mapEmbedSrc(l);
   const faq = [
     [`How can I see ${l.name}?`, "Use “Book a visit” on this page. Choose a day and time and we will confirm it with you."],
     ["How do I get the price and floor plans?", "Prices and unit plans come from the developer and change often. Share your number above and we will send the latest."],
@@ -103,13 +107,17 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
             <ul className="grid grid-cols-2 overflow-hidden rounded-[16px] border border-line bg-white sm:grid-cols-3 lg:grid-cols-5">{l.amenities.map((a) => { const I = AMENITY_ICON[a] ?? Building; return <li key={a} className="-mb-px -mr-px flex flex-col items-start gap-3 border-b border-r border-line p-4 text-[14px] font-semibold md:p-5"><IconBadge icon={I} size="sm" />{a}</li>; })}</ul></section></Reveal>
           <Reveal><ConsultStrip title={`See ${l.name} in person`} text="Pick a day and we will arrange the visit and answer your questions on site." /></Reveal>
           <Reveal><section id="location" className="scroll-mt-32"><H2>Location and connectivity</H2>
-            <div className="overflow-hidden rounded-[16px] bg-sand"><iframe title={`Map of ${l.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${q}&output=embed`} className="aspect-[4/3] w-full border-0 md:aspect-[16/8]" /></div>
-            <div className="mt-4 flex items-center justify-between gap-3"><address className="min-w-0 text-[15px] not-italic md:text-lg">{l.name}, {l.locality}, {l.city}</address><a className={buttonClass({ variant: "line", size: "sm" })} href={`https://www.google.com/maps/search/?api=1&query=${q}`} rel="noopener" target="_blank">Open in Maps</a></div>
+            <div className="overflow-hidden rounded-[16px] bg-sand"><iframe title={`Map of ${l.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={mapSrc} className="aspect-[4/3] w-full border-0 md:aspect-[16/8]" /></div>
+            <div className="mt-4 flex items-center justify-between gap-3"><address className="min-w-0 text-[15px] not-italic md:text-lg">{l.name}, {l.locality}, {l.city}</address><a className={buttonClass({ variant: "line", size: "sm" })} href={mapOpenHref(l)} rel="noopener" target="_blank">Open in Maps</a></div>
             {l.nearby?.length ? <Nearby items={l.nearby} /> : null}</section></Reveal>
           <Reveal><section id="developer" className="scroll-mt-32"><H2>About the developer</H2>
             <div className="flex flex-col gap-5 rounded-[18px] border border-line bg-white p-5 md:flex-row md:items-center md:p-7">
-              <span className="grid size-16 shrink-0 place-items-center rounded-[16px] bg-forest text-xl font-bold text-bronze-2">{l.builder.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>
-              <div className="min-w-0 flex-1"><p className="text-lg font-bold">{l.builder}</p><p className="mt-1 text-[15px] leading-relaxed text-ink-2">{l.developerAbout ?? `${sameBuilder.length ? `${sameBuilder.length + 1} projects by ${l.builder} are listed on ${SITE.name}.` : `${l.name} is the ${l.builder} project listed on ${SITE.name}.`} Ask our advisors about the developer’s track record, delivery history and approvals.`}</p></div>
+              {builderDetail?.image ? (
+                <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-[16px] bg-sand"><Image src={pic(builderDetail.image).src} alt={l.builder} fill sizes="64px" className="object-cover" /></span>
+              ) : (
+                <span className="grid size-16 shrink-0 place-items-center rounded-[16px] bg-forest text-xl font-bold text-bronze-2">{l.builder.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>
+              )}
+              <div className="min-w-0 flex-1"><p className="text-lg font-bold">{l.builder}</p><p className="mt-1 text-[15px] leading-relaxed text-ink-2">{l.developerAbout || builderDetail?.description || `${sameBuilder.length ? `${sameBuilder.length + 1} projects by ${l.builder} are listed on ${SITE.name}.` : `${l.name} is the ${l.builder} project listed on ${SITE.name}.`} Ask our advisors about the developer’s track record, delivery history and approvals.`}</p></div>
               <Link href={`/properties?builder=${encodeURIComponent(l.builder)}`} className={buttonClass({ variant: "line", size: "sm", className: "shrink-0 self-start md:self-center" })}>View all projects</Link>
             </div></section></Reveal>
           <Reveal><section id="loan" className="scroll-mt-32"><H2>Loan calculator</H2><div className="rounded-[20px] bg-forest p-5 text-ivory md:p-10"><EmiCalculator defaultLoan={100} /></div></section></Reveal>

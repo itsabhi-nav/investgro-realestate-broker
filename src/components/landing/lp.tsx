@@ -4,8 +4,9 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { ArrowUp, CalendarCheck, IndianRupee, MessageCircle, Phone, X } from "@/components/ui/icons";
-import { pic, SITE, type PhotoKey } from "@/lib/data";
-import { enquiryWhatsAppLink, telHref, track, waForProperty } from "@/lib/contact";
+import { pic, type PhotoRef } from "@/lib/data";
+import { enquiryWhatsAppLinkFor, telHrefFor, track, waForPropertyFor } from "@/lib/contact";
+import { useSite } from "@/components/site/site-data";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/site/logo";
 
@@ -23,6 +24,7 @@ const COPY = {
 } as const;
 
 export function PreviewForm({ property, kind = "price", compact }: { property: string; kind?: LpKind; compact?: boolean }) {
+  const site = useSite();
   const [v, setV] = useState({ name: "", phone: "", purpose: "", date: "", time: "11:00" });
   const [err, setErr] = useState<{ name?: string; phone?: string; date?: string; form?: string }>({});
   const today = new Date().toISOString().slice(0, 10);
@@ -33,7 +35,8 @@ export function PreviewForm({ property, kind = "price", compact }: { property: s
     if (!/^[6-9]\d{9}$/.test(v.phone)) er.phone = "Enter a valid 10 digit mobile number";
     if (kind === "visit" && !v.date) er.date = "Pick a day";
     setErr(er); if (er.name || er.phone || er.date) return;
-    const url = enquiryWhatsAppLink({ Request: kind === "visit" ? "Site visit" : "Price and floor plans", Name: v.name, Phone: v.phone, Property: property, "Buying for": kind === "price" ? v.purpose : undefined, "Preferred date": kind === "visit" ? v.date : undefined, "Preferred time": kind === "visit" ? v.time : undefined, Page: location.pathname });
+    try { await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: v.name, phone: v.phone, property, kind: kind === "visit" ? "visit" : "price", purpose: v.purpose || undefined, date: v.date || undefined, time: v.time, source: `${location.pathname}${location.search}` }) }); } catch {}
+    const url = enquiryWhatsAppLinkFor(site, { Request: kind === "visit" ? "Site visit" : "Price and floor plans", Name: v.name, Phone: v.phone, Property: property, "Buying for": kind === "price" ? v.purpose : undefined, "Preferred date": kind === "visit" ? v.date : undefined, "Preferred time": kind === "visit" ? v.time : undefined, Page: location.pathname });
     track("whatsapp_enquiry", { kind, property, from: "lp" });
     window.location.assign(url);
   };
@@ -88,6 +91,9 @@ export function PreviewButton({ children, from, className, variant = "light", ki
 
 /* ---------- chrome ---------- */
 export function LpNav({ property }: { property: string }) {
+  const site = useSite();
+  const telHref = telHrefFor(site);
+  const SITE = site;
   const links = [["#destination", "Destination"], ["#pricing", "Pricing"], ["#location", "Location"], ["#faq", "FAQ"]];
   return (
     <header className="sticky top-0 z-[300] border-b border-white/10 bg-[#0b0b0b]/92 text-white backdrop-blur-xl">
@@ -116,6 +122,8 @@ function useScrolled(px: number) {
 
 /** Phones: a labelled four-option bar that is always there, and a back-to-top arrow above it. */
 export function LpBar({ property }: { property: string }) {
+  const site = useSite();
+  const telHref = telHrefFor(site);
   const { open } = usePreview();
   const showTop = useScrolled(700);
   const item = "flex h-14 flex-col items-center justify-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em]";
@@ -124,7 +132,7 @@ export function LpBar({ property }: { property: string }) {
       <button type="button" onClick={goTop} aria-label="Back to top" tabIndex={showTop ? 0 : -1} className={cn("fixed bottom-[76px] right-3 z-[245] grid size-11 place-items-center border border-white/30 bg-[#0b0b0b]/92 text-white backdrop-blur transition-[opacity,transform] duration-300 lg:hidden", showTop ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0")}><ArrowUp className="size-5" /></button>
       <nav aria-label="Enquire" className="pb-safe fixed inset-x-0 bottom-0 z-[250] grid grid-cols-4 border-t border-white/10 bg-[#0b0b0b] text-white lg:hidden">
         <a href={telHref} onClick={() => track("call_click", { from: "lp_bar", property })} className={item}><Phone className="size-5" />Call</a>
-        <a href={waForProperty(property)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "lp_bar", property })} className={cn(item, "text-[#25D366]")}><MessageCircle className="size-5" />WhatsApp</a>
+        <a href={waForPropertyFor(site, property)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "lp_bar", property })} className={cn(item, "text-[#25D366]")}><MessageCircle className="size-5" />WhatsApp</a>
         <button type="button" onClick={() => open("bar_visit", "visit")} className={item}><CalendarCheck className="size-5" />Site visit</button>
         <button type="button" onClick={() => open("bar_price", "price")} className={cn(item, "bg-white text-[#0b0b0b]")}><IndianRupee className="size-5" />Get price</button>
       </nav>
@@ -134,6 +142,8 @@ export function LpBar({ property }: { property: string }) {
 
 /** Desktop: floating options appear after a little scrolling, with back to top. */
 export function LpDock({ property }: { property: string }) {
+  const site = useSite();
+  const telHref = telHrefFor(site);
   const { open } = usePreview();
   const scrolled = useScrolled(520);
   const [atEnd, setAtEnd] = useState(false);
@@ -143,7 +153,7 @@ export function LpDock({ property }: { property: string }) {
   return (
     <div className={cn("fixed bottom-6 right-6 z-[250] hidden flex-col items-end gap-2 transition-[opacity,transform] duration-300 lg:flex", show ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0")}>
       <button type="button" onClick={goTop} aria-label="Back to top" className="grid size-12 place-items-center border border-white/20 bg-[#0b0b0b] text-white shadow-[0_14px_36px_-12px_rgb(0_0_0/0.7)] hover:bg-white hover:text-[#0b0b0b]"><ArrowUp className="size-5" /></button>
-      <a href={waForProperty(property)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "lp_dock", property })} className={cn(b, "text-[#25D366] hover:text-[#128C4A]")}><MessageCircle className="size-5" />WhatsApp</a>
+      <a href={waForPropertyFor(site, property)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { from: "lp_dock", property })} className={cn(b, "text-[#25D366] hover:text-[#128C4A]")}><MessageCircle className="size-5" />WhatsApp</a>
       <a href={telHref} onClick={() => track("call_click", { from: "lp_dock", property })} className={b}><Phone className="size-5" />Call now</a>
       <button type="button" onClick={() => open("dock_visit", "visit")} className={b}><CalendarCheck className="size-5" />Book site visit</button>
       <button type="button" onClick={() => open("dock_price", "price")} className="flex h-12 items-center gap-2.5 bg-white px-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0b0b0b] shadow-[0_14px_36px_-12px_rgb(0_0_0/0.7)] hover:bg-[#e8e6e0]"><IndianRupee className="size-5" />Get price and plans</button>
@@ -167,7 +177,7 @@ export function LpTrack({ slug, property }: { slug: string; property: string }) 
 }
 
 /* ---------- hero ---------- */
-export function LpHero({ name, city, locality, builder, keys, label: lab, children }: { name: string; city: string; locality: string; builder: string; keys: PhotoKey[]; label: string; children: React.ReactNode }) {
+export function LpHero({ name, city, locality, builder, keys, label: lab, headline, ctaLabel = "Get price & plans", children }: { name: string; city: string; locality: string; builder: string; keys: PhotoRef[]; label: string; headline?: string; ctaLabel?: string; children: React.ReactNode }) {
   const slides = keys.slice(0, 4).map(pic);
   const [i, setI] = useState(0); const [seen, setSeen] = useState([0]);
   useEffect(() => {
@@ -186,10 +196,10 @@ export function LpHero({ name, city, locality, builder, keys, label: lab, childr
       <div className="mx-auto grid min-h-[min(72svh,520px)] max-w-[1320px] items-end gap-10 px-4 pb-5 pt-10 md:min-h-[calc(100svh-68px)] md:px-8 md:pb-14 md:pt-20 lg:grid-cols-[1fr_380px] lg:items-center lg:gap-20 lg:pb-16">
         <div>
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80 md:mb-4 md:text-[12px]">{city}, {locality}{lab ? `, ${lab}` : ""}</p>
-          <h1 className="font-cond text-[clamp(3rem,11vw,8.5rem)] font-medium uppercase leading-[0.9] tracking-[-0.005em]">{name}</h1>
+          <h1 className="font-cond text-[clamp(3rem,11vw,8.5rem)] font-medium uppercase leading-[0.9] tracking-[-0.005em]">{headline || name}</h1>
           <p className="mt-2.5 max-w-md text-[14px] leading-relaxed text-white/80 md:mt-6 md:text-lg">A residence by {builder}, in {locality}.</p>
           <div className="mt-4 grid grid-cols-[1fr_auto] gap-2 lg:hidden">
-            <PreviewButton from="hero" className="h-[52px] px-3">Get price &amp; plans</PreviewButton>
+            <PreviewButton from="hero" className="h-[52px] px-3">{ctaLabel}</PreviewButton>
             <PreviewButton from="hero_visit" kind="visit" variant="line" className="h-[52px] px-4">Site visit</PreviewButton>
           </div>
         </div>
