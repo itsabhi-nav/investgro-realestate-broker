@@ -16,7 +16,7 @@ import { MobileBar } from "@/components/site/mobile-bar";
 import { RouteProgress } from "@/components/site/route-progress";
 import { BackToTop } from "@/components/site/back-to-top";
 import { ContactDock } from "@/components/site/contact-dock";
-import { SITE_URL } from "@/lib/site-url";
+import { getSiteUrl } from "@/lib/site-url";
 import { SiteLoader } from "@/components/site/site-loader";
 import { MetaPixelPageViews } from "@/components/site/meta-pixel";
 import { SiteDataProvider } from "@/components/site/site-data";
@@ -31,7 +31,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
   return {
-    metadataBase: SITE_URL,
+    metadataBase: getSiteUrl(),
     title: { default: `${site.name} | Homes from India’s leading developers`, template: `%s | ${site.name}` },
     description: "Explore residential projects in Noida, Greater Noida, Ghaziabad, Yamuna Expressway and Mohali. Compare homes and enquire about visits.",
     applicationName: site.name,
