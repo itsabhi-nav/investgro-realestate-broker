@@ -13,13 +13,13 @@ run_worker_first = ["/api/*"]
 html_handling = "none"
 
 [vars]
-SITE_URL = "http://localhost:3000"
-NEXT_PUBLIC_SITE_URL = "http://localhost:3000"
+SITE_URL = "https://investgro.in"
+NEXT_PUBLIC_SITE_URL = "https://investgro.in"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "investgro"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "bfc46f83-a235-44df-a0a4-2d43b4ffe093"
 migrations_dir = "db/migrations"
 
 [[r2_buckets]]

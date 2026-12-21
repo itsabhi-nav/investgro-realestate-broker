@@ -67,7 +67,8 @@ async function hmacHex(secret: string, data: string): Promise<string> {
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function pbkdf2(password: string, salt: Uint8Array, iterations = 600000): Promise<Uint8Array> {
+// 100k iterations: Cloudflare Workers caps PBKDF2 deriveBits at 100,000 (see scripts/hash-password.mjs).
+async function pbkdf2(password: string, salt: Uint8Array, iterations = 100000): Promise<Uint8Array> {
   const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: salt as BufferSource, iterations, hash: "SHA-256" }, key, 256);
   return new Uint8Array(bits);
