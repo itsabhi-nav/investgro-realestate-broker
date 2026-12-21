@@ -5,6 +5,14 @@ compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 preview_urls = true
 
+[[routes]]
+pattern = "investgro.in/*"
+zone_name = "investgro.in"
+
+[[routes]]
+pattern = "www.investgro.in/*"
+zone_name = "investgro.in"
+
 # Static assets (public/) + Next assets served by the Worker.
 [assets]
 directory = ".open-next/assets"
