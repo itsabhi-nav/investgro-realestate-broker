@@ -119,3 +119,46 @@
   .admin-btn--small { min-height: 38px; }
   .admin-table { min-width: 620px; }
 }
+
+
+
+/* Admin sign in */
+.investgro-login { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 18px; background: #f4f6f5; color: #183044; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.investgro-login__card { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 940px); min-height: 570px; overflow: hidden; background: #fff; border: 1px solid #e2e8e5; border-radius: 12px; box-shadow: 0 12px 40px rgba(22,48,40,.07); }
+.investgro-login__intro { display: flex; flex-direction: column; padding: 38px 42px; background: #183a30; color: #fff; }
+.investgro-login__brand { align-self: flex-start; padding: 8px 10px; border-radius: 5px; background: #fff; }
+.investgro-login__brand img { display: block; width: 135px; height: auto; }
+.investgro-login__intro-copy { margin: auto 0; padding: 45px 0; }
+.investgro-login__intro-copy span { color: #b9cfc1; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.investgro-login__intro-copy h2 { margin: 16px 0; font-family: Georgia, serif; font-size: clamp(30px, 3vw, 39px); font-weight: 400; line-height: 1.22; }
+.investgro-login__intro-copy p { max-width: 320px; margin: 0; color: #d0ddd3; font-size: 14px; line-height: 1.7; }
+.investgro-login__intro-footer { margin: 0; color: #b3c7b8; font-size: 10px; font-weight: 600; letter-spacing: .1em; }
+.investgro-login__panel { align-self: center; width: 100%; max-width: 430px; margin: 0 auto; padding: 42px 48px; }
+.investgro-login__mobile-brand { display: none; }.investgro-login__mobile-brand img { width: 145px; height: auto; }
+.investgro-login__heading h1 { margin: 0 0 8px; color: #102d46; font-size: 26px; font-weight: 650; letter-spacing: -.025em; }
+.investgro-login__heading p { margin: 0; color: #687a81; font-size: 14px; line-height: 1.5; }
+.investgro-login__form { display: grid; margin-top: 28px; }
+.investgro-login__form label { margin: 0 0 8px; color: #293f4b; font-size: 13px; font-weight: 600; }
+.investgro-login__form input { width: 100%; height: 48px; margin-bottom: 20px; padding: 0 12px; border: 1px solid #ced9d4; border-radius: 6px; background: #fff; color: #183044; font: inherit; }
+.investgro-login__form input:focus-visible { outline: 2px solid #568b73; outline-offset: 2px; }
+.investgro-login__form button { min-height: 48px; margin-top: 4px; border: 0; border-radius: 6px; background: #183c30; color: #fff; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.investgro-login__form button:hover { background: #285446; }
+.investgro-login__message { margin: 20px 0 0; padding: 11px 13px; border: 1px solid #ead9ad; border-radius: 6px; background: #fff8e8; font-size: 13px; line-height: 1.5; }
+.investgro-login__message--error { border-color: #e9c5c5; background: #fff1f1; color: #8b3030; }
+.investgro-login__footer { margin-top: 26px; padding-top: 22px; border-top: 1px solid #e9eeec; }
+.investgro-login__footer a { color: #51696d; font-size: 13px; font-weight: 600; text-decoration: none; }.investgro-login__footer a:hover { text-decoration: underline; }
+.investgro-login__copyright { margin: 20px 0 0; color: #79898b; font-size: 12px; }
+@media (max-width: 720px) { .investgro-login__card { display: block; max-width: 440px; min-height: 0; }.investgro-login__intro { display: none; }.investgro-login__panel { padding: 32px 26px; }.investgro-login__mobile-brand { display: block; margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid #e9eeec; } }
+
+/* Login layout details */
+.investgro-login__card { min-height: 620px; }
+.investgro-login__intro-copy { margin: auto 0; padding: 38px 0; }
+.investgro-login__features { margin-top: 30px; border-top: 1px solid rgba(255,255,255,.16); }
+.investgro-login__features > div { display: flex; align-items: center; gap: 15px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+.investgro-login__features > div > span { color: #afc9b6; font-size: 11px; letter-spacing: .05em; }
+.investgro-login__features p { display: grid; gap: 3px; margin: 0; line-height: 1.3; }
+.investgro-login__features strong { color: #f5f8f5; font-size: 13px; font-weight: 600; }
+.investgro-login__features small { color: #c1d2c5; font-size: 12px; }
+.investgro-login__help { display: grid; gap: 5px; margin-top: 26px; padding: 15px 16px; background: #f5f8f6; border: 1px solid #e7eeea; border-radius: 6px; font-size: 12px; line-height: 1.5; }
+.investgro-login__help strong { color: #344f43; font-weight: 600; }.investgro-login__help span { color: #6e8175; }
+@media (max-width: 720px) { .investgro-login__card { min-height: 0; } }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { adminConfigured, readCookieFromHeader, verifySessionToken } from "@/lib/auth";
@@ -21,33 +22,48 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   const configured = adminConfigured();
 
   return (
-    <main className="admin-login">
-      <p style={{ margin: "0 0 8px", fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: "#6b6862" }}>Investgro Admin</p>
-      <h1 style={{ margin: "0 0 18px", fontSize: 28 }}>Log in</h1>
-      {message ? (
-        <p role="alert" style={{ background: "#fbeaea", border: "1px solid #efc9c9", padding: "10px 12px", borderRadius: 8, fontSize: 14 }}>{message}</p>
-      ) : null}
-      {!configured ? (
-        <p style={{ background: "#fff6df", border: "1px solid #ecd9a3", padding: "10px 12px", borderRadius: 8, fontSize: 13, lineHeight: 1.5 }}>
-          Setup needed: set <code>ADMIN_PASSWORD_HASH</code> (preferred) or <code>ADMIN_PASSWORD</code>, plus <code>SESSION_SECRET</code>, in the server environment.
-        </p>
-      ) : null}
-      <form action="/api/admin/login" method="post">
-        <label>
-          Username
-          <input name="username" autoComplete="username" required />
-        </label>
-        <label>
-          Password
-          <input name="password" type="password" autoComplete="current-password" required />
-        </label>
-        <button type="submit">Log in</button>
-      </form>
-      <p style={{ marginTop: 22, fontSize: 13 }}>
-        <Link href="/" style={{ color: "#14302a" }}>
-          ← Back to site
-        </Link>
-      </p>
+    <main className="investgro-login">
+      <div className="investgro-login__card">
+        <div className="investgro-login__intro">
+          <div className="investgro-login__brand">
+            <Image src="/investgro-logo.webp" alt="Investgro" width={700} height={405} priority />
+          </div>
+          <div className="investgro-login__intro-copy">
+            <span>INVESTGRO ADMIN</span>
+            <h2>Manage your website<br />in one place.</h2>
+            <p>Update property listings and keep track of enquiries from your admin panel.</p>
+            <div className="investgro-login__features">
+              <div><span aria-hidden="true">01</span><p><strong>Properties</strong><small>Add and update your listings</small></p></div>
+              <div><span aria-hidden="true">02</span><p><strong>Enquiries</strong><small>Review leads and follow-ups</small></p></div>
+              <div><span aria-hidden="true">03</span><p><strong>Website settings</strong><small>Manage your business details</small></p></div>
+            </div>
+          </div>
+          <p className="investgro-login__intro-footer">INVESTGRO ADMIN PANEL</p>
+        </div>
+        <div className="investgro-login__panel">
+        <div className="investgro-login__mobile-brand">
+          <Image src="/investgro-logo.webp" alt="Investgro" width={700} height={405} priority />
+        </div>
+        <div className="investgro-login__heading">
+          <h1>Admin login</h1>
+          <p>Sign in to manage your properties and enquiries.</p>
+        </div>
+        {message ? <p role="alert" className="investgro-login__message investgro-login__message--error">{message}</p> : null}
+        {!configured ? <p className="investgro-login__message">Admin login is not configured. Please contact the site administrator.</p> : null}
+        <form action="/api/admin/login" method="post" className="investgro-login__form">
+          <label htmlFor="login-username">Username</label>
+          <input id="login-username" name="username" autoComplete="username" required />
+          <label htmlFor="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autoComplete="current-password" required />
+          <button type="submit">Sign in</button>
+        </form>
+        <div className="investgro-login__help"><strong>Having trouble signing in?</strong><span>Contact your website administrator for help.</span></div>
+        <div className="investgro-login__footer">
+          <Link href="/">← Back to website</Link>
+        </div>
+        </div>
+      </div>
+      <p className="investgro-login__copyright">© {new Date().getFullYear()} Investgro</p>
     </main>
   );
 }
