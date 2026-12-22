@@ -162,3 +162,27 @@
 .investgro-login__help { display: grid; gap: 5px; margin-top: 26px; padding: 15px 16px; background: #f5f8f6; border: 1px solid #e7eeea; border-radius: 6px; font-size: 12px; line-height: 1.5; }
 .investgro-login__help strong { color: #344f43; font-weight: 600; }.investgro-login__help span { color: #6e8175; }
 @media (max-width: 720px) { .investgro-login__card { min-height: 0; } }
+
+/* Admin navigation and small-screen layout */
+.admin-nav-top { display: flex; align-items: center; justify-content: space-between; }
+.admin-nav-links { display: flex; flex: 1; flex-direction: column; gap: 4px; min-height: 0; }
+.admin-nav-links a[aria-current="page"] { background: rgba(255,255,255,.14); color: #fff; font-weight: 600; }
+.admin-menu-toggle { display: none; }
+@media (max-width: 820px) {
+  .admin-nav { display: block; overflow: visible; padding: 10px 14px; }
+  .admin-nav-top { min-height: 44px; }
+  .admin-brand { padding: 0; }
+  .admin-nav .admin-menu-toggle { display: inline-flex; width: auto; align-items: center; justify-content: center; min-height: 42px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.3); color: #fff; background: rgba(255,255,255,.08); }
+  .admin-nav-links { display: none; max-height: calc(100dvh - 64px); overflow-y: auto; padding: 10px 0 6px; }
+  .admin-nav-links.is-open { display: flex; }
+  .admin-nav-links a { display: block; padding: 12px; background: transparent; white-space: normal; }
+  .admin-nav-links form { margin: 4px 0 0; }
+  .admin-nav-links form button { min-height: 44px; padding: 10px 12px; }
+  .admin-main, .admin-card, .admin-fieldset, .admin-field, .admin-form, .admin-tablewrap { min-width: 0; max-width: 100%; }
+  .admin-fieldset { grid-template-columns: minmax(0, 1fr); }
+  .admin-fieldset input, .admin-fieldset textarea, .admin-fieldset select { max-width: 100%; min-width: 0; }
+  .admin-tablewrap { -webkit-overflow-scrolling: touch; }
+  .admin-search input { min-width: 0; flex-basis: 100%; }
+  .admin-savebar { bottom: 8px; padding: 10px; }
+}
+@media (max-width: 360px) { .admin-metrics { grid-template-columns: minmax(0, 1fr); } }
