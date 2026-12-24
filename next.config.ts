@@ -5,7 +5,12 @@ import type { NextConfig } from "next";
 initOpenNextCloudflareForDev();
 
 const nextConfig: NextConfig = {
-  async redirects() { return [{ source: "/privacy", destination: "/privacy-policy", permanent: true }]; },
+  async redirects() {
+    return [
+      { source: "/:path*", has: [{ type: "host", value: "www.investgro.in" }], destination: "https://investgro.in/:path*", permanent: true },
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+    ];
+  },
   reactCompiler: true,
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
