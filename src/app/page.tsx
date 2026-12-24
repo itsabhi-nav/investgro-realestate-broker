@@ -15,6 +15,7 @@ import { PropertyCard } from "@/components/property/property-card";
 import { ConsultStrip } from "@/components/site/consult-strip";
 import { Reveal, SectionHead } from "@/components/site/reveal";
 import { buttonClass } from "@/components/ui/button";
+import { siteUrl } from "@/lib/site-url";
 
 const wrap = "mx-auto max-w-[1440px] px-5 md:px-8 lg:px-12";
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
@@ -25,6 +26,7 @@ export default async function Home() {
   const more = LISTINGS.filter((l) => !l.featured);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: siteUrl("/"), logo: siteUrl("/investgro-logo.webp"), email: SITE.email, telephone: SITE.phone }).replace(/</g, "\\u003c") }} />
       <Hero badge={home.heroBadge} title={home.heroTitle} sub={home.heroSub} />
       <div className={`${wrap} relative z-20 -mt-16 md:-mt-20`}><SearchCard /></div>
 

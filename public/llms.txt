@@ -1,0 +1,11 @@
+# Investgro
+
+Investgro is a real estate website for exploring residential property listings and enquiring about projects.
+
+## Main pages
+
+- [Properties](https://investgro.in/properties): Browse residential projects.
+- [Compare properties](https://investgro.in/compare): Compare listed projects.
+- [About Investgro](https://investgro.in/about): Learn about the website.
+- [Contact](https://investgro.in/contact): Get in touch or enquire about a visit.
+- [Sitemap](https://investgro.in/sitemap.xml): Index of public pages.
