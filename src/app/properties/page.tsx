@@ -9,7 +9,13 @@ import { RecentlyViewed } from "@/components/site/recent";
 
 const title = "Residential properties in Noida and beyond";
 const description = "Explore residential projects in Noida, Greater Noida, Ghaziabad, Yamuna Expressway and Mohali. Compare by city, developer and property type.";
-export const metadata: Metadata = { title, description, alternates: { canonical: "/properties" }, openGraph: { title, description, url: "/properties" }, twitter: { card: "summary_large_image", title, description } };
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/properties" },
+  openGraph: { title, description, url: "/properties", type: "website", images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Investgro — residential properties" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/twitter-image.png"] },
+};
 
 export const dynamic = "force-dynamic";
 export default async function PropertiesPage() {
