@@ -12,7 +12,7 @@ function Tile({ l, big, priority }: { l: Listing; big?: boolean; priority?: bool
     <article className={cn("group relative isolate overflow-hidden rounded-[18px] bg-ink text-white card-shadow", big ? "min-h-[440px] md:row-span-2 md:min-h-[560px]" : "min-h-[280px]")}>
       <Image src={p.src} alt={p.alt} placeholder="blur" blurDataURL={p.blur} fill priority={priority} sizes={big ? "(min-width:768px) 58vw, 100vw" : "(min-width:768px) 40vw, 100vw"} className="-z-10 object-cover transition-transform duration-[1600ms] ease-out-expo group-hover:scale-[1.05]" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/10" />
-      <Link href={`/properties/${l.slug}`} aria-label={`${l.name}, ${l.locality}, ${l.city}. View project`} className="absolute inset-0 z-10 focus-visible:outline-offset-[-4px]" />
+      <Link href={`/properties/${l.slug}`} aria-label={`${l.name}, ${l.locality}, ${l.city}. View project`} className="absolute inset-0 z-10 focus-visible:outline-offset-[-4px]"><span className="sr-only">View {l.name} in {l.locality}, {l.city}</span></Link>
       <div className="relative z-20 flex items-start justify-between p-4 md:p-5 pointer-events-none">
         <span className="rounded-[6px] bg-bronze-2 px-2.5 py-1 text-[12px] font-bold text-ink">Featured</span>
         <span className="pointer-events-auto"><ShortlistButton slug={l.slug} name={l.name} className="size-10" /></span>

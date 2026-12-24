@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Baby, Building, Car, Dumbbell, Footprints, Gamepad2, MapPin, ShieldCheck, Trees, Waves, Zap, type IconType } from "@/components/ui/icons";
 import { mapEmbedSrc, mapOpenHref, pic } from "@/lib/data";
-import { getBuilderDetail, getListing as getStoreListing, getListings, getSeo, getSite } from "@/lib/store";
+import { getBuilderDetail, getIndexableLandingSlugs, getListing as getStoreListing, getListings, getSeo, getSite } from "@/lib/store";
 import { Gallery } from "@/components/property/gallery";
 import { SubNav } from "@/components/property/subnav";
 import { EnquirySidebar } from "@/components/property/aside";
@@ -49,7 +49,7 @@ const AMENITY_ICON: Record<string, IconType> = { Clubhouse: Building, "Swimming 
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="mb-5 text-[clamp(1.3rem,1.9vw,1.7rem)] font-bold leading-[1.15] before:mb-3 before:block before:h-[3px] before:w-10 before:bg-bronze-2 before:content-[''] md:mb-7">{children}</h2>;
 
 export default async function PropertyPage({ params }: { params: Promise<{ slug: string }> }) {
-  const [l, SITE, LISTINGS] = await Promise.all([getStoreListing((await params).slug), getSite(), getListings()]);
+  const [l, SITE, LISTINGS, landingSlugs] = await Promise.all([getStoreListing((await params).slug), getSite(), getListings(), getIndexableLandingSlugs()]);
   if (!l) notFound();
   const rest = LISTINGS.filter((x) => x.slug !== l.slug).sort((a, b) => Number(b.city === l.city) - Number(a.city === l.city) || Number(b.builder === l.builder) - Number(a.builder === l.builder)).slice(0, 3);
   const sameBuilder = LISTINGS.filter((x) => x.builder === l.builder && x.slug !== l.slug);
@@ -96,6 +96,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
             <H2>About {l.name}</H2>
             <p className="max-w-2xl text-[15px] leading-relaxed text-ink-2 md:text-lg">{l.blurb}</p>
             <OverviewStats l={l} />
+            {landingSlugs.includes(l.slug) && <Link href={`/lp/${l.slug}`} className="mt-5 inline-flex font-semibold text-forest underline underline-offset-4">View {l.name} project overview</Link>}
           </section>
         </Reveal>
 

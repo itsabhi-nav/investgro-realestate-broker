@@ -252,9 +252,9 @@ export async function getIndexableLandingSlugs(): Promise<string[]> {
   if (await dbReady()) {
     try {
       const rows = await qAll<{ slug: string }>(
-        "SELECT lc.slug FROM landing_configs lc JOIN properties p ON p.slug = lc.slug WHERE lc.enabled=1 AND lc.indexable=1 AND p.status='published'"
+        "SELECT p.slug FROM properties p LEFT JOIN landing_configs lc ON lc.slug = p.slug WHERE p.status='published' AND ((lc.enabled=1 AND lc.indexable=1) OR (lc.slug IS NULL AND p.slug='prestige-sector-150'))"
       );
-      if (rows.length) return rows.map((r) => r.slug);
+      return rows.map((r) => r.slug);
     } catch { /* static fallback */ }
   }
   return ["prestige-sector-150"];
